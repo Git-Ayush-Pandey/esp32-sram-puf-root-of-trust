@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "BTP3 PUF Authenticator Bridge",
+  "version": "0.1.0",
+  "description": "Connects the centralized PUF Identity Provider to your Local Authenticator for ESP32 SRAM-PUF hardware sign-in.",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://127.0.0.1:8443/*",
+      "https://localhost:8443/*"
+    ]
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "BTP3 PUF Authenticator",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

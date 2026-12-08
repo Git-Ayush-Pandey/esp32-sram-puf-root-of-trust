@@ -1,0 +1,6 @@
+# ESP32-D0WDQ6 BTP3 defaults
+# NOTE: Confirm chip revision (v1.1 vs v3.0+) before enabling Secure Boot V1 vs V2.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

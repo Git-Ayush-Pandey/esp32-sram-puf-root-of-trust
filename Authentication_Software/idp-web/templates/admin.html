@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% include "_head.html" %}
+  <title>Full Control Panel — BTP3</title>
+</head>
+<body>
+  {% set active_page = "admin" %}
+  {% include "_header.html" %}
+
+  <main class="app-main" id="admin-root" data-issuer="{{ issuer }}" data-demo-url="{{ demo_url }}">
+    <section class="page-intro">
+      <div>
+        <h1>Full Control Panel</h1>
+        <p class="page-subtitle">Manage hardware ESP32 tokens, virtual simulators, rotating IDP keys, and persistent cache.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-secondary" href="/registrations">View Registrations</a>
+        <a class="btn" href="/register">+ Register ESP32</a>
+        <button id="btn-refresh" class="btn btn-secondary" type="button">Refresh</button>
+      </div>
+    </section>
+
+    <div id="admin-status" class="status-box status-ok" role="status" aria-live="polite">Initializing control panel…</div>
+
+    <section class="kpi-grid" aria-label="System overview">
+      <a href="/registrations" class="kpi-card kpi-card--interactive" style="text-decoration:none;">
+        <span class="kpi-label">Registered ESP32s <span class="badge badge-ok">Locked</span></span>
+        <span class="kpi-value tabular" id="kpi-reg-count">—</span>
+        <span class="kpi-foot" id="kpi-reg-foot">Open Registrations portal →</span>
+      </a>
+      <div class="kpi-card">
+        <span class="kpi-label">Connected Devices <span class="pulse-dot" id="kpi-agent-dot" aria-hidden="true"></span></span>
+        <span class="kpi-value tabular" id="kpi-conn-count">—</span>
+        <span class="kpi-foot" id="kpi-conn-foot">Scanning hardware &amp; virtual slots</span>
+      </div>
+      <button type="button" id="kpi-vault-jump" class="kpi-card kpi-card--interactive">
+        <span class="kpi-label">Active Signing Key <span class="badge badge-accent" id="kpi-auto-badge">Manual</span></span>
+        <span class="kpi-value mono" style="font-size:1.25rem;" id="kpi-active-kid">—</span>
+        <span class="kpi-foot tabular" id="kpi-key-foot">Open Signing Key Vault →</span>
+      </button>
+      <div class="kpi-card">
+        <span class="kpi-label">Available Blank / Ready</span>
+        <span class="kpi-value tabular" id="kpi-avail-count">—</span>
+        <span class="kpi-foot" id="kpi-avail-foot">Physical USB &amp; virtual units ready</span>
+      </div>
+    </section>
+
+    <div class="tabs-shell">
+      <div class="tablist-scroller" role="tablist" focusgroup="tablist nomemory" aria-label="Control panel sections">
+        <button type="button" class="tab-btn" id="tab-devices" role="tab" aria-selected="true" focusgroupstart data-panel="panel-devices">
+          Devices &amp; Scanner
+        </button>
+        <button type="button" class="tab-btn" id="tab-vault" role="tab" aria-selected="false" data-panel="panel-vault">
+          Signing Key Vault
+        </button>
+        <button type="button" class="tab-btn" id="tab-cache" role="tab" aria-selected="false" data-panel="panel-cache">
+          Cache &amp; Pairings
+        </button>
+        <button type="button" class="tab-btn" id="tab-audit" role="tab" aria-selected="false" data-panel="panel-audit">
+          Security Activity
+        </button>
+      </div>
+
+      <!-- TAB 1: DEVICES & SCANNER (Separate Hardware Scanner + Available ESP32 Pool + Virtual Studio) -->
+      <section id="panel-devices" role="tabpanel" aria-labelledby="tab-devices" tabindex="0">
+        <div class="panel-body">
+          <!-- Dedicated Hardware Scanner Control (strictly separate from Available ESP32 pool) -->
+          <article class="card scanner-card">
+            <div class="card-header" style="margin-block-end:0.55rem;">
+              <div>
+                <h2>Hardware USB Scanner</h2>
+                <p class="muted" style="margin:0.15rem 0 0;">Probe physical USB serial ports and virtual PTY authenticators via Local Authenticator.</p>
+              </div>
+              <div class="row">
+                <button id="btn-probe" type="button">Scan ESP32 Hardware</button>
+              </div>
+            </div>
+            <div class="scanner-telemetry" id="scan-telemetry">
+              <span id="live-device-summary" class="badge">Ready to scan</span>
+              <span class="badge" id="scan-roundtrip-badge">Roundtrip: —</span>
+              <span class="badge" id="scan-agent-badge">Host Agents: —</span>
+            </div>
+            <div id="scan-diagnostics" style="margin-block-start:0.75rem;" hidden></div>
+          </article>
+
+          <!-- Separate Available ESP32 Pool -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Available ESP32 Devices</h2>
+                <p class="muted" style="margin:0.15rem 0 0;">Pick any unregistered ESP32 to enroll. Registered ESP32 names are permanently locked.</p>
+              </div>
+              <div class="row">
+                <input id="available-search" type="search" placeholder="Search port, name, ID…" aria-label="Filter available ESP32 devices">
+                <div class="chip-group" role="group" aria-label="Filter available devices">
+                  <button type="button" class="chip-btn" data-avail-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="chip-btn" data-avail-filter="ready" aria-pressed="false">Ready to Register</button>
+                  <button type="button" class="chip-btn" data-avail-filter="locked" aria-pressed="false">Registered (Locked)</button>
+                </div>
+              </div>
+            </div>
+            <div id="live-devices-list" class="device-grid"></div>
+          </article>
+
+          <!-- Dedicated Virtual ESP32 Fleet Generator -->
+          <article class="card">
+            <div class="card-header" style="margin-block-end:0.5rem;">
+              <div>
+                <h2>Virtual ESP32 Simulator Fleet</h2>
+                <p class="muted" style="margin:0.15rem 0 0;">Spin up multiple virtual C-firmware ESP32 nodes with distinct custom or auto-generated Device IDs.</p>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="/register">Guided Registration →</a>
+            </div>
+            <div id="virtual-controls" class="panel-body"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: ROTATING IDP SIGNING KEY VAULT -->
+      <section id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" hidden="until-found">
+        <div class="panel-body">
+          <div class="vault-cards">
+            <article class="vault-card">
+              <div class="card-header" style="margin-block-end:0.2rem;">
+                <h3>IDP Challenge Signing Key</h3>
+                <span class="badge badge-ok" id="vault-chal-status">Active</span>
+              </div>
+              <p class="muted" style="margin:0;">Signs CBOR authentication challenges verified by the Local Authenticator &amp; pinned inside every ESP32.</p>
+              <div class="row" style="justify-content:space-between;">
+                <span class="kid-pill" id="vault-active-challenge-kid">idp-sig-v1</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-chal-thumb">Copy Thumbprint</button>
+              </div>
+              <div class="muted mono" id="vault-chal-thumb" style="font-size:0.8rem;">Thumbprint: —</div>
+              <div class="row" style="margin-block-start:0.25rem;">
+                <input id="vault-custom-kid" type="text" placeholder="Optional custom kid (e.g. idp-sig-q1)" style="flex:1 1 180px;">
+                <button id="btn-rotate-key" type="button">Rotate Signing Key</button>
+                <button id="btn-sync-keys" class="btn btn-ok" type="button">Sync to Connected ESP32s</button>
+              </div>
+              <div class="muted" id="vault-sync-report">Sync status updates automatically after key rotation or manual push.</div>
+            </article>
+
+            <article class="vault-card">
+              <div class="card-header" style="margin-block-end:0.2rem;">
+                <h3>OIDC ID Token Signing Key</h3>
+                <span class="badge badge-ok">JWKS Published</span>
+              </div>
+              <p class="muted" style="margin:0;">Signs RS/ES256 ID Tokens consumed by the Demo Sign-in Portal via <code>/.well-known/jwks.json</code>.</p>
+              <div class="row" style="justify-content:space-between;">
+                <span class="kid-pill" id="vault-active-oidc-kid">idp-oidc-v1</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-oidc-thumb">Copy Thumbprint</button>
+              </div>
+              <div class="muted mono" id="vault-oidc-thumb" style="font-size:0.8rem;">Thumbprint: —</div>
+              <div class="row" style="margin-block-start:0.25rem;">
+                <button id="btn-rotate-oidc" class="btn btn-secondary" type="button">Rotate OIDC Key</button>
+                <button id="btn-rotate-both" class="btn" type="button">Rotate Both Keys</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Auto-Rotation Engine -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Automatic Key Rotation Schedule</h2>
+                <p class="muted" style="margin:0.15rem 0 0;">Automatically mint a fresh P-256 signing key on an interval and push it to connected ESP32 hardware.</p>
+              </div>
+              <span class="badge badge-accent tabular" id="vault-countdown-label">Auto-rotate: Off</span>
+            </div>
+            <div class="countdown-track" style="margin-block-end:0.9rem;">
+              <div class="countdown-fill" id="vault-countdown-bar" style="width:0%;"></div>
+            </div>
+            <div class="row" style="justify-content:space-between;">
+              <div class="chip-group" role="group" aria-label="Auto-rotation interval">
+                <button type="button" class="chip-btn" data-rotate-interval="0" aria-pressed="true">Manual (Off)</button>
+                <button type="button" class="chip-btn" data-rotate-interval="30" aria-pressed="false">Every 30s</button>
+                <button type="button" class="chip-btn" data-rotate-interval="120" aria-pressed="false">Every 2m</button>
+                <button type="button" class="chip-btn" data-rotate-interval="300" aria-pressed="false">Every 5m</button>
+              </div>
+              <div class="row">
+                <label class="row" style="gap:0.4rem;font-size:0.86rem;cursor:pointer;">
+                  <input type="checkbox" id="vault-auto-sync-toggle" checked>
+                  <span>Auto-sync to ESP32s</span>
+                </label>
+                <label class="row" style="gap:0.4rem;font-size:0.86rem;cursor:pointer;">
+                  <input type="checkbox" id="vault-include-oidc-toggle">
+                  <span>Include OIDC JWT key</span>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Key Ring History Ledger -->
+          <article class="card">
+            <div class="card-header">
+              <h2>Signing Key Ring History</h2>
+              <span class="muted">Active keys verify &amp; sign; Overlap keys verify grace period tokens until revoked.</span>
+            </div>
+            <div tabindex="0" role="region" aria-label="Signing key history table" class="table-wrapper table-wrapper--stack">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Key ID</th>
+                    <th>Purpose</th>
+                    <th>Thumbprint</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="key-ring-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: CACHE & PAIRINGS -->
+      <section id="panel-cache" role="tabpanel" aria-labelledby="tab-cache" hidden="until-found">
+        <div class="panel-body">
+          <article class="card" id="system-cache-panel">
+            <div class="card-header">
+              <div>
+                <h2>Persistent System Cache &amp; Saved State</h2>
+                <p class="muted" style="margin:0.15rem 0 0;">Pre-stage unregistered device slots or manage saved state across restarts. Registered device names are locked.</p>
+              </div>
+              <div class="row">
+                <span id="cache-summary" class="badge">Loading cache…</span>
+                <button id="btn-save-state" class="btn btn-secondary btn-sm" type="button">Save State Now</button>
+              </div>
+            </div>
+
+            <form id="cache-add-form" class="row" style="margin-block:0.5rem 1rem;">
+              <input id="cache-owner-name" type="text" placeholder="Owner Name (e.g. Neha)" required>
+              <input id="cache-device-number" type="text" placeholder="Device Label (e.g. lab-esp2)" required>
+              <select id="cache-port-select">
+                <option value="">Optional Hardware/Virtual Port</option>
+              </select>
+              <input id="cache-credential-id" type="text" placeholder="Custom Device ID (optional)">
+              <button id="btn-cache-add" type="submit">Add Cache Slot</button>
+            </form>
+
+            <div tabindex="0" role="region" aria-label="Persistent cache table" class="table-wrapper table-wrapper--stack">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Owner</th>
+                    <th>Device Label</th>
+                    <th>Device ID</th>
+                    <th>PUF Fingerprint</th>
+                    <th>Transport / Port</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cache-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Registered Credentials Snapshot</h2>
+              <a class="btn btn-sm" href="/registrations">Open Full Registrations Portal →</a>
+            </div>
+            <div tabindex="0" role="region" aria-label="Credentials overview table" class="table-wrapper table-wrapper--stack">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Credential ID</th>
+                    <th>Owner</th>
+                    <th>Device Label</th>
+                    <th>Status</th>
+                    <th>Counter</th>
+                    <th>Live Connection</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="creds-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Host Trust Pairings</h2>
+            </div>
+            <div tabindex="0" role="region" aria-label="Active host pairings table" class="table-wrapper table-wrapper--stack">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Host Key ID</th>
+                    <th>Credential</th>
+                    <th>Local Authenticator Host</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="pairings-body"></tbody>
+              </table>
+            </div>
+            <details id="revoked-pairings-panel" style="margin-block-start:0.9rem;">
+              <summary id="revoked-pairings-summary" style="cursor:pointer;font-weight:700;">Revoked Pairings History (0)</summary>
+              <div tabindex="0" role="region" aria-label="Revoked host pairings table" class="table-wrapper table-wrapper--stack" style="margin-block-start:0.6rem;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Host Key ID</th>
+                      <th>Credential</th>
+                      <th>Local Authenticator Host</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="revoked-pairings-body"></tbody>
+                </table>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: SECURITY ACTIVITY & AUDIT -->
+      <section id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden="until-found">
+        <div class="panel-body">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Security Audit Timeline</h2>
+                <p class="muted" style="margin:0.15rem 0 0;">Recent authentications, hardware enrollments, locked-rename rejections, and key rotations.</p>
+              </div>
+              <input id="audit-search" type="search" placeholder="Filter events (e.g. ROTATE, AUTH, LOCK)…" aria-label="Filter security audit events">
+            </div>
+            <div tabindex="0" role="region" aria-label="Security audit table" class="table-wrapper table-wrapper--stack">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Action</th>
+                    <th>Actor</th>
+                    <th>Outcome</th>
+                    <th>Target</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Native Quick-Register Modal Dialog for Blank / Available ESP32s -->
+  <dialog id="quick-enroll-dialog" aria-labelledby="qe-title" closedby="any">
+    <h1 id="qe-title">Register ESP32 Authenticator</h1>
+    <p id="qe-subtitle" class="muted">Bind this device to a permanent owner name and identity.</p>
+    <form id="quick-enroll-form" class="field-stack" style="gap:0.75rem;margin-block-start:0.9rem;">
+      <input type="hidden" id="qe-port">
+      <div class="field-stack">
+        <label class="field-label" for="qe-owner">Owner Name (Locked once registered)</label>
+        <input id="qe-owner" type="text" placeholder="e.g. Ashay" required autofocus>
+      </div>
+      <div class="field-stack">
+        <label class="field-label" for="qe-label">Device Label (Optional)</label>
+        <input id="qe-label" type="text" placeholder="e.g. esp32-desk-01">
+      </div>
+      <div class="field-stack">
+        <label class="field-label" for="qe-devid">Custom Device ID (Optional)</label>
+        <input id="qe-devid" type="text" placeholder="Leave blank to auto-generate">
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="qe-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="submit" id="qe-submit">Register &amp; Pair ESP32</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/ui_core.js"></script>
+  <script src="/static/device_portal.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

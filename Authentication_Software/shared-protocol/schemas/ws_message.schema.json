@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BTP3 WebSocket Agent Message Envelope",
+  "type": "object",
+  "required": ["protocol_version", "message_type", "message_id", "payload"],
+  "properties": {
+    "protocol_version": { "type": "integer", "const": 1 },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "AGENT_CONNECT",
+        "AGENT_STATUS",
+        "START_DISCOVERY",
+        "DISCOVERY_REPORT",
+        "DISCOVERY_PROOF_CHALLENGE",
+        "DISCOVERY_PROOF",
+        "ENROLL_USB_DEVICE",
+        "ENROLL_USB_RESULT",
+        "SYNC_IDP_KEY",
+        "SYNC_IDP_KEY_RESULT",
+        "AUTH_CHALLENGE_PACKAGE",
+        "AUTH_RESPONSE",
+        "AUTH_RESULT",
+        "TRACE_EVENTS",
+        "AGENT_DISCONNECT",
+        "ERROR"
+      ]
+    },
+    "message_id": { "type": "string" },
+    "transaction_id": { "type": ["string", "null"] },
+    "issued_at": { "type": ["integer", "null"] },
+    "payload": { "type": "object" }
+  }
+}

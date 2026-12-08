@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% include "_head.html" %}
+  <title>System Logs — BTP3</title>
+</head>
+<body>
+  {% set active_page = "logs" %}
+  {% include "_header.html" %}
+
+  <main class="app-main" id="logs-root" data-issuer="{{ issuer }}">
+    <section class="page-intro">
+      <div>
+        <h1>Systematic Architecture of Logs</h1>
+        <p class="page-subtitle">Real-time protocol telemetry across Relying Party, IDP Server, Local Authenticator HPKE, and ESP32 Hardware UART frames.</p>
+      </div>
+      <div class="row">
+        <button id="btn-logs-live" class="chip-btn" type="button" aria-pressed="true">Live Polling: On</button>
+        <button id="btn-logs-refresh" class="btn btn-secondary" type="button">Refresh</button>
+        <button id="btn-logs-export" class="btn btn-secondary" type="button">Export JSON</button>
+        <button id="btn-logs-clear" class="btn btn-danger" type="button">Clear Logs</button>
+      </div>
+    </section>
+
+    <div id="live-auth-banner" class="live-auth-banner" role="status" aria-live="polite">
+      <div>
+        <strong id="live-banner-title">Monitoring Live Authentication Pipeline</strong>
+        <div id="live-banner-sub" class="muted">Waiting for sign-in, discovery scan, enrollment, or key sync activity…</div>
+      </div>
+      <div class="row" id="live-banner-badges"></div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Telemetry summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Authentication State</span>
+        <span class="kpi-value" id="log-kpi-state">Idle</span>
+        <span class="kpi-foot" id="log-kpi-agents">Connected agents: 0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Sign-In Traces</span>
+        <span class="kpi-value tabular" id="log-kpi-traces">0</span>
+        <span class="kpi-foot">Grouped RP → IDP → LA → ESP32 flows</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Captured Steps</span>
+        <span class="kpi-value tabular" id="log-kpi-events">0</span>
+        <span class="kpi-foot">Nanosecond UTC ordered entries</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Last Hardware Response</span>
+        <span class="kpi-value tabular" id="log-kpi-hw">—</span>
+        <span class="kpi-foot" id="log-kpi-hw-foot">No UART AUTH_RESPONSE recorded yet</span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Log filters and display controls">
+      <div class="card-header">
+        <div class="tablist-scroller" role="tablist" aria-label="Log view mode" style="margin-block-end:0;border-block-end:0;">
+          <button id="tab-view-traces" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-view-traces">Sign-In Flow Architecture</button>
+          <button id="tab-view-stream" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-view-stream">Chronological Wire Stream</button>
+        </div>
+
+        <div class="row">
+          <button id="btn-toggle-all-payloads" class="btn btn-secondary btn-sm" type="button" aria-expanded="false">Expand All Payloads</button>
+        </div>
+      </div>
+
+      <div class="card-header" style="margin-block-end:0;">
+        <div class="chip-group" role="group" aria-label="Filter architectural stage">
+          <button type="button" class="chip-btn" data-log-kind="all" aria-pressed="true">All Flows</button>
+          <button type="button" class="chip-btn" data-log-kind="signin" aria-pressed="false">Sign-In Auth</button>
+          <button type="button" class="chip-btn" data-log-kind="scan" aria-pressed="false">Hardware Scans</button>
+          <button type="button" class="chip-btn" data-log-kind="enroll" aria-pressed="false">Enrollments</button>
+          <button type="button" class="chip-btn" data-log-kind="key_sync" aria-pressed="false">Key Rotation &amp; Sync</button>
+          <button type="button" class="chip-btn" data-log-kind="errors" aria-pressed="false">Errors Only</button>
+        </div>
+
+        <div class="row">
+          <label for="logs-search" class="visually-hidden">Filter logs by trace ID, credential ID, port, or message</label>
+          <input id="logs-search" type="search" placeholder="Search trace ID, device, challenge, port…" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-view-traces" role="tabpanel" aria-labelledby="tab-view-traces">
+      <h2 class="visually-hidden">Architectural Sign-In Flow Traces</h2>
+      <div id="traces-container" class="trace-stack"></div>
+    </section>
+
+    <section id="panel-view-stream" role="tabpanel" aria-labelledby="tab-view-stream" hidden>
+      <h2 class="visually-hidden">Chronological Wire Event Stream</h2>
+      <article class="card">
+        <div tabindex="0" role="region" aria-labelledby="stream-table-caption" class="table-wrapper table-wrapper--stack">
+          <table>
+            <caption id="stream-table-caption" class="visually-hidden">Chronological protocol steps across all system components</caption>
+            <thead>
+              <tr>
+                <th scope="col">UTC Time &amp; Seq</th>
+                <th scope="col">Architectural Hop</th>
+                <th scope="col">Channel / Layer</th>
+                <th scope="col">Message Type</th>
+                <th scope="col">Summary &amp; Payload</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="stream-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/ui_core.js"></script>
+  <script src="/static/logs.js"></script>
+</body>
+</html>

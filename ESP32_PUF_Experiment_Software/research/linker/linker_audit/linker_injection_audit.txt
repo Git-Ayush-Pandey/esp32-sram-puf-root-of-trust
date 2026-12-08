@@ -1,0 +1,192 @@
+============================================================
+LINKER INJECTION AUDIT
+ESP32 SRAM PUF Experiment
+============================================================
+
+SOURCE VERIFIED AGAINST:
+  https://raw.githubusercontent.com/espressif/arduino-esp32/master/platform.txt
+  File header confirms: version=3.3.11 (exact match to installed core)
+
+------------------------------------------------------------
+1. RELEVANT platform.txt LINES (esp32 core 3.3.11)
+------------------------------------------------------------
+
+compiler.c.elf.flags="-Wl,--Map={build.path}/{build.project_name}.map" \
+  "-L{compiler.sdk.path}/lib" "-L{compiler.sdk.path}/ld" \
+  "-L{compiler.sdk.path}/{build.memory_type}" \
+  "-Wl,--wrap=esp_panic_handler" "-Wl,--wrap=esp_bt_mem_release" \
+  "-Wl,--wrap=esp_bt_controller_mem_release" \
+  "@{compiler.sdk.path}/flags/ld_flags" \
+  "@{compiler.sdk.path}/flags/ld_scripts"
+
+compiler.c.elf.libs="@{compiler.sdk.path}/flags/ld_libs"
+
+# These can be overridden in platform.local.txt
+compiler.c.extra_flags=
+compiler.cpp.extra_flags=
+compiler.S.extra_flags=
+compiler.c.elf.extra_flags=        <-- THE INJECTION POINT
+compiler.ar.extra_flags=
+compiler.objcopy.eep.extra_flags=
+compiler.elf2hex.extra_flags=
+compiler.libraries.ldflags=
+
+build.opt.name=build_opt.h
+build.opt.path={build.path}/build_opt.h
+
+## Compile c files
+recipe.c.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.c.extra_flags} \
+  {compiler.c.flags} ... {includes} "@{build.opt.path}" "@{file_opts.path}" \
+  "{source_file}" -o "{object_file}"
+
+## Compile c++ files
+recipe.cpp.o.pattern="{compiler.path}{compiler.cpp.cmd}" {compiler.cpp.extra_flags} \
+  {compiler.cpp.flags} ... {includes} "@{build.opt.path}" "@{file_opts.path}" \
+  "{source_file}" -o "{object_file}"
+
+## Compile S files
+recipe.S.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.S.extra_flags} \
+  {compiler.S.flags} ... "@{build.opt.path}" "@{file_opts.path}" \
+  "{source_file}" -o "{object_file}"
+
+## Combine gc-sections, archives, and objects  <-- THE LINK STEP
+recipe.c.combine.pattern="{compiler.path}{compiler.c.elf.cmd}" \
+  {compiler.c.elf.flags} {compiler.c.elf.extra_flags} \
+  -Wl,--start-group {object_files} "{archive_file_path}" \
+  {build.extra_libs} {build.zigbee_libs} {compiler.c.elf.libs} \
+  {compiler.libraries.ldflags} -Wl,--end-group -Wl,-EL \
+  -o "{build.path}/{build.project_name}.elf"
+
+------------------------------------------------------------
+2. build_opt.h BEHAVIOR (CONFIRMED, NOT ASSUMED)
+------------------------------------------------------------
+
+build_opt.h is referenced ONLY inside:
+  - recipe.c.o.pattern    (compile .c,   -c, no link)
+  - recipe.cpp.o.pattern  (compile .cpp, -c, no link)
+  - recipe.S.o.pattern    (compile .S,   -c, no link)
+
+build_opt.h is NOT referenced in recipe.c.combine.pattern (the link step).
+
+This is structural, not a misconfiguration. build_opt.h content can never
+reach the final xtensa-esp32-elf-g++ linker invocation in this Arduino-ESP32
+version, regardless of what flag is placed inside it.
+
+Independent confirmation from the user's own captured build log
+(carveout_v1_build_output.txt):
+  - Every "Compiling sketch..." / "Generating function prototypes..." line
+    includes "@...\build_opt.h"
+  - The "Linking everything together..." line does NOT include
+    "@...\build_opt.h" anywhere.
+
+This matches platform.txt exactly. CONCLUSION: putting "-Wl,-T,puf_sram.ld"
+in build_opt.h can never work, by design of the build system, not because
+of any error in how it was written.
+
+------------------------------------------------------------
+3. CURRENT (FAILING) LINK COMMAND
+------------------------------------------------------------
+
+"...xtensa-esp32-elf-g++"
+  "-Wl,--Map=...\sram_probe.ino.map"
+  "-L...\esp32-libs\3.3.11\lib"
+  "-L...\esp32-libs\3.3.11\ld"
+  "-L...\esp32-libs\3.3.11\qio_qspi"
+  -Wl,--wrap=esp_panic_handler
+  -Wl,--wrap=esp_bt_mem_release
+  -Wl,--wrap=esp_bt_controller_mem_release
+  "@...\esp32-libs\3.3.11\flags\ld_flags"
+  "@...\esp32-libs\3.3.11\flags\ld_scripts"
+  -Wl,--start-group
+  "...sram_probe.ino.cpp.o"
+  "...core.a"
+  "@...\esp32-libs\3.3.11\flags\ld_libs"
+  -Wl,--end-group -Wl,-EL
+  -o "...sram_probe.ino.elf"
+
+Result: undefined reference to `_puf_sram_start' / `_puf_sram_end'
+Reason: puf_sram.ld was never passed to this command at all. No -T flag,
+no @response-file, no reference to it anywhere in the line.
+
+------------------------------------------------------------
+4. WHY THE PREVIOUS METHOD FAILED
+------------------------------------------------------------
+
+build_opt.h -> feeds compile-only recipes only (see section 2).
+It has no path into recipe.c.combine.pattern. There is no mechanism by
+which a linker flag placed in build_opt.h could ever reach the link step
+in Arduino-ESP32 core 3.3.11. This was confirmed against the live
+platform.txt source for this exact core version (version=3.3.11), not
+inferred from behavior alone.
+
+------------------------------------------------------------
+5. RECOMMENDED MECHANISM
+------------------------------------------------------------
+
+Use the compiler.c.elf.extra_flags build property, set per-invocation via
+arduino-cli's --build-property flag. This property is:
+  - defined empty by default,
+  - explicitly designed to be overridden,
+  - positioned in recipe.c.combine.pattern AFTER compiler.c.elf.flags
+    (i.e. after the default @ld_scripts response file has already been
+    given to the linker) and BEFORE the object files.
+
+That ordering is what allows puf_sram.ld's "INSERT AFTER .dram0.bss;"
+directive to work: ld needs .dram0.bss already defined by the default
+script before it can insert relative to it.
+
+Command:
+
+  arduino-cli compile `
+    --fqbn esp32:esp32:esp32 `
+    --build-property "compiler.c.elf.extra_flags=-Wl,-T,{build.source.path}/puf_sram.ld" `
+    --verbose `
+    ".\firmware\sram_probe"
+
+This is:
+  - project-local (only affects this invocation / this project's build
+    scripts, not the shared Arduino15 installation)
+  - reversible (omit the flag, behavior reverts to stock)
+  - does NOT modify platform.txt, platform.local.txt, or boards.txt
+  - does NOT use a bare "-T puf_sram.ld" that would replace the default
+    script -- it supplements it, and puf_sram.ld's own INSERT AFTER
+    directive is what prevents replacement.
+
+Persistence option (optional, not required for this test): the same
+build-property can be stored in a project-local sketch.yaml compile
+profile (arduino-cli's project file mechanism) so it doesn't need to be
+retyped on every compile. Still project-local, not a global install change.
+
+------------------------------------------------------------
+6. RISKS / CAVEATS
+------------------------------------------------------------
+
+- --build-property only applies to arduino-cli invocations that include
+  it explicitly. If you switch to building via the Arduino IDE GUI
+  instead of arduino-cli, this flag will NOT be applied automatically --
+  the GUI has no per-sketch equivalent of --build-property in 3.3.11.
+  Sketch.yaml profiles are the closer GUI-compatible option if that
+  matters later.
+
+- puf_sram.ld's "> dram0_0_seg" combined with "INSERT AFTER .dram0.bss"
+  means the .puf_sram section's actual address is NOT fixed/predictable
+  in advance -- it will land wherever the linker places it immediately
+  after .dram0.bss in that build. This is fine for the current test
+  (which reads the address from _puf_sram_start/_puf_sram_end at
+  runtime rather than hardcoding it), but it means the address WILL
+  shift between builds if .bss size changes (e.g. new libraries,
+  different sketch code). Any future PUF address used for physical
+  comparisons across devices must be re-read per build, not assumed
+  constant.
+
+- A successful LINK does not by itself prove heap exclusion. It only
+  proves the section exists and has a fixed size in the .map file.
+  Whether heap_caps_init() still claims that address range as
+  allocatable heap is a SEPARATE, unverified question and must be
+  tested at runtime per the project's existing standard (this is
+  exactly the distinction the project's own EXPERIMENTAL STANDARD
+  section already flags as A vs B vs C).
+
+============================================================
+END OF AUDIT
+============================================================

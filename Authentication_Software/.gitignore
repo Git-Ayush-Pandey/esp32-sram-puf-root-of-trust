@@ -1,0 +1,12 @@
+.venv/
+data/
+esp32-authenticator/build/
+esp32-authenticator/.pio/
+__pycache__/
+*.pyc
+*.sqlite3
+*.pem
+*.crt
+*.key
+*.env
+.DS_Store

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% include "_head.html" %}
+  <title>Register ESP32 — BTP3</title>
+</head>
+<body>
+  {% set active_page = "register" %}
+  {% include "_header.html" %}
+
+  <main class="app-main app-main--narrow">
+    <section class="page-intro">
+      <div>
+        <h1>Register ESP32</h1>
+        <p class="page-subtitle">Scan connected hardware or create virtual ESP32 authenticators, then lock each device to an owner identity.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-secondary" href="/registrations">View All Registrations</a>
+      </div>
+    </section>
+
+    <div id="register-status" class="status-box status-warn" role="status" aria-live="polite">
+      Preparing hardware &amp; virtual device scanner…
+    </div>
+
+    <!-- Separate Scan Control Card -->
+    <article class="card scanner-card">
+      <div class="card-header" style="margin-block-end:0.4rem;">
+        <div>
+          <h2>Hardware Scanner</h2>
+          <p class="muted" style="margin:0.15rem 0 0;">Discover connected USB serial ESP32 boards and running Virtual ESP32 simulators.</p>
+        </div>
+        <button id="btn-scan-devices" type="button">Scan ESP32 Hardware</button>
+      </div>
+      <div class="scanner-telemetry">
+        <span id="register-device-summary" class="badge">Scanning…</span>
+      </div>
+    </article>
+
+    <!-- Separate Available ESP32 Pool -->
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2>Available ESP32 Devices</h2>
+          <p class="muted" style="margin:0.15rem 0 0;">Blank devices can be enrolled with an immutable owner name. Registered devices cannot be renamed.</p>
+        </div>
+      </div>
+      <div id="detected-devices" class="device-grid"></div>
+    </article>
+
+    <!-- Virtual ESP32 Simulator Controls -->
+    <article class="card">
+      <div class="card-header" style="margin-block-end:0.45rem;">
+        <div>
+          <h2>Virtual ESP32 Generator</h2>
+          <p class="muted" style="margin:0.15rem 0 0;">Add single or multiple simulated ESP32 devices with custom Device IDs.</p>
+        </div>
+      </div>
+      <div id="virtual-controls"></div>
+    </article>
+
+    <!-- Persistent System Cache -->
+    <article class="card" id="system-cache-panel">
+      <div class="card-header">
+        <div>
+          <h2>Persistent System Cache</h2>
+          <p class="muted" style="margin:0.15rem 0 0;">Pre-stage unregistered device cache records and snapshot full state across restarts.</p>
+        </div>
+        <div class="row">
+          <span id="cache-summary" class="badge">Loading cache…</span>
+          <button id="btn-save-state" class="btn btn-secondary btn-sm" type="button">Save State Now</button>
+        </div>
+      </div>
+      <form id="cache-add-form" class="row" style="margin-block:0.65rem 1rem;">
+        <input id="cache-owner-name" type="text" placeholder="Owner Name (e.g. Neha)" required>
+        <input id="cache-device-number" type="text" placeholder="Device Label (e.g. bot2)" required>
+        <select id="cache-port-select">
+          <option value="">Optional Hardware/Virtual Port</option>
+        </select>
+        <input id="cache-credential-id" type="text" placeholder="Custom Device ID (optional)">
+        <button id="btn-cache-add" type="submit">Add Cache Slot</button>
+      </form>
+      <div tabindex="0" role="region" aria-label="Cached devices table" class="table-wrapper table-wrapper--stack">
+        <table>
+          <thead>
+            <tr>
+              <th>Owner</th>
+              <th>Device Label</th>
+              <th>Device ID</th>
+              <th>PUF Fingerprint</th>
+              <th>Transport / Port</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cache-table-body"></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <script src="/static/ui_core.js"></script>
+  <script src="/static/device_portal.js"></script>
+  <script src="/static/register.js"></script>
+</body>
+</html>

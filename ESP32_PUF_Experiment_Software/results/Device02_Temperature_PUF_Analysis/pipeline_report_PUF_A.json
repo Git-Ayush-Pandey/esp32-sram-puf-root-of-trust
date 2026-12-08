@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "mode": "offline",
+  "device": "device_02",
+  "region": "A",
+  "elapsed_seconds": 83.17,
+  "stages": {
+    "stage_1_env_and_firmware": {
+      "status": "PASS",
+      "packages": {
+        "serial": "NOT_INSTALLED (optional in offline mode)",
+        "numpy": "2.1.1",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.5"
+      },
+      "unit_tests_run": 4
+    },
+    "stage_2_hardware_acquisition": {
+      "status": "SKIPPED (offline mode)"
+    },
+    "stage_3_dataset_integrity": {
+      "status": "PASS",
+      "conditions": {
+        "deep_sleep": 1000,
+        "temperature_30C": 500,
+        "temperature_35C": 500,
+        "temperature_40C": 500,
+        "temperature_45C": 500,
+        "temperature_50C": 500
+      },
+      "total_readings": 3500
+    },
+    "stage_4_stability_analysis": {
+      "status": "PASS",
+      "results_root": "C:\\Users\\ayush\\Imp Docs\\Networking\\BTP\\BTP-3 Latest\\results\\Device02_Temperature_PUF_Analysis",
+      "pooled_stability": {
+        "99.00": {
+          "threshold_pct": 99.0,
+          "n_stable_bits": 464043,
+          "stable_pct_of_total": 70.8073,
+          "mean_stability_of_stable_bits": 0.9995003172427676,
+          "enough_for_4KB_key": true,
+          "enough_for_2KB_key": true
+        },
+        "99.50": {
+          "threshold_pct": 99.5,
+          "n_stable_bits": 446301,
+          "stable_pct_of_total": 68.1001,
+          "mean_stability_of_stable_bits": 0.9997708337134417,
+          "enough_for_4KB_key": true,
+          "enough_for_2KB_key": true
+        },
+        "99.90": {
+          "threshold_pct": 99.9,
+          "n_stable_bits": 412291,
+          "stable_pct_of_total": 62.9106,
+          "mean_stability_of_stable_bits": 0.9999630545277136,
+          "enough_for_4KB_key": true,
+          "enough_for_2KB_key": true
+        },
+        "99.99": {
+          "threshold_pct": 99.99,
+          "n_stable_bits": 380691,
+          "stable_pct_of_total": 58.0888,
+          "mean_stability_of_stable_bits": 1.0,
+          "enough_for_4KB_key": true,
+          "enough_for_2KB_key": true
+        },
+        "100.00": {
+          "threshold_pct": 100.0,
+          "n_stable_bits": 380691,
+          "stable_pct_of_total": 58.0888,
+          "mean_stability_of_stable_bits": 1.0,
+          "enough_for_4KB_key": true,
+          "enough_for_2KB_key": true
+        }
+      }
+    },
+    "stage_5_window_extraction": {
+      "status": "PASS",
+      "window_start_addr": "0x3FFD3FCC",
+      "window_end_addr_exclusive": "0x3FFD5FCC",
+      "stable_bits_in_window": 38557,
+      "puf_size_bits": 16384,
+      "selected_majority_one_fraction": 0.50006103515625,
+      "optimal_8kb_window_json": "C:\\Users\\ayush\\Imp Docs\\Networking\\BTP\\BTP-3 Latest\\results\\Device02_Temperature_PUF_Analysis\\PUF_A\\optimal_8kb_window.json",
+      "address_csv": "C:\\Users\\ayush\\Imp Docs\\Networking\\BTP\\BTP-3 Latest\\results\\Device02_Temperature_PUF_Analysis\\PUF_A\\puf_2kb_selected_addresses.csv",
+      "c_mask_header": "C:\\Users\\ayush\\Imp Docs\\Networking\\BTP\\BTP-3 Latest\\results\\Device02_Temperature_PUF_Analysis\\PUF_A\\puf_2kb_mask.h"
+    },
+    "stage_6_verification_and_provisioning": {
+      "status": "PASS",
+      "verified_raw_readings": 3500,
+      "observed_mismatched_readings": 0,
+      "observed_intra_hd_percent": 0.0,
+      "provisioning_bin": "C:\\Users\\ayush\\Imp Docs\\Networking\\BTP\\BTP-3 Latest\\results\\Device02_Temperature_PUF_Analysis\\PUF_A\\esp32_provisioning\\puf_2kb_mask.bin",
+      "provisioning_bin_size_bytes": 8224,
+      "firmware_header_staged": "C:\\Users\\ayush\\Imp Docs\\Networking\\BTP\\BTP-3 Latest\\ESP32_PUF_Experiment_Software\\firmware_reference\\puf_mask_output\\puf_2kb_mask.h",
+      "flashed_to_esp32": false
+    }
+  }
+}

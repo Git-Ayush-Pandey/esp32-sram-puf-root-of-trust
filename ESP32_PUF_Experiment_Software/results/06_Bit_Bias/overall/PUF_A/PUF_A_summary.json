@@ -1,0 +1,58 @@
+{
+  "region": "A",
+  "devices": [
+    "device_01",
+    "device_02",
+    "device_03",
+    "device_04",
+    "device_05",
+    "device_06",
+    "device_07",
+    "device_08",
+    "device_09"
+  ],
+  "num_devices": 9,
+  "num_bits": 655360,
+  "readings_per_device": 1000,
+  "cross_device_mean_p1": {
+    "mean": 0.5003301659478081,
+    "median": 0.5006666666666667,
+    "std": 0.16267967723156404,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "cross_device_std_p1": {
+    "mean": 0.43766799017035485,
+    "median": 0.4518393956995924,
+    "max": 0.4969039949999533
+  },
+  "p1_distribution": {
+    "bits_mean_p1_0_to_0.1": 2382,
+    "bits_mean_p1_0.1_to_0.25": 43402,
+    "bits_mean_p1_0.25_to_0.4": 131054,
+    "bits_mean_p1_0.4_to_0.6": 300660,
+    "bits_mean_p1_0.6_to_0.75": 131906,
+    "bits_mean_p1_0.75_to_0.9": 43642,
+    "bits_mean_p1_0.9_to_1": 2314
+  },
+  "bias_thresholds": {
+    "abs_bias_ge_0.01": 632173,
+    "abs_bias_ge_0.05": 522404,
+    "abs_bias_ge_0.10": 354700,
+    "abs_bias_ge_0.20": 140793
+  },
+  "identical_across_all_devices": 114,
+  "high_cross_device_variation": {
+    "std_p1_ge_0.10": 653238,
+    "std_p1_ge_0.20": 651096,
+    "range_p1_ge_0.50": 651928,
+    "range_p1_ge_0.75": 649362
+  },
+  "entropy": {
+    "mean_shannon_entropy": 0.9188492459282596,
+    "median_shannon_entropy": 0.9617966726617058,
+    "bits_entropy_ge_0.99": 200128,
+    "bits_entropy_ge_0.95": 358027,
+    "bits_entropy_ge_0.90": 495428
+  }
+}

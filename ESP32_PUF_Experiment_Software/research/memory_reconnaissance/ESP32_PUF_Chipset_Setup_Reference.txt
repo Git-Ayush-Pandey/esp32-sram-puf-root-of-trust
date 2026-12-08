@@ -1,0 +1,205 @@
+ESP32 SRAM-PUF EXPERIMENT — VERIFIED CHIPSET & SETUP REFERENCE
+================================================================
+
+PROJECT
+-------
+Project: ESP32 SRAM PUF experiment / BTP
+Purpose: Investigate SRAM startup behavior and extract stable, device-
+specific bits for a Physical Unclonable Function (PUF).
+
+VERIFIED PHYSICAL CHIP
+----------------------
+Chip: ESP32-D0WDQ6
+Revision: v1.1
+Family: Original ESP32
+CPU: Dual-core, 240 MHz
+Features reported by esptool:
+- Wi-Fi
+- Bluetooth
+- Dual Core + LP Core
+- 240 MHz
+- Vref calibration in eFuse
+- Coding Scheme: None
+Crystal: 40 MHz
+
+IDENTIFICATION
+--------------
+Serial interface: Silicon Labs CP210x USB to UART Bridge
+COM port: COM3
+USB VID: 10C4
+USB PID: EA60
+PNPDeviceID: USB\VID_10C4&PID_EA60\0001
+MAC address: FC:E8:C0:E1:A5:EC
+
+Note: esptool reported that this ESP32 has no separate chip ID and
+used the MAC address instead. This is normal for this command.
+
+ARDUINO ESP32 CORE
+------------------
+Core version: 3.3.11
+
+Installation:
+C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.11
+
+Important files:
+boards.txt
+CMakeLists.txt
+idf_component.yml
+installed.json
+Kconfig.projbuild
+package.json
+platform.txt
+programmers.txt
+
+VERIFIED ARDUINO BOARD DEFINITION
+---------------------------------
+From boards.txt:
+esp32.name=ESP32 Dev Module
+esp32.build.mcu=esp32
+esp32.build.variant=esp32
+
+Use:
+Board = ESP32 Dev Module
+MCU = esp32
+Variant = esp32
+
+Variant directory:
+C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.11\variants\esp32
+
+ESPOSTOOL
+---------
+Version: 5.3.1
+
+Executable:
+C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esptool_py\5.3.1\esptool.exe
+
+Successful command:
+& "C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esptool_py\5.3.1\esptool.exe" --chip auto --port COM3 chip_id
+
+Successful result:
+Chip type: ESP32-D0WDQ6 (revision v1.1)
+Features: Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency: 40MHz
+MAC: fc:e8:c0:e1:a5:ec
+Stub flasher running.
+Hard resetting via RTS pin.
+
+ARDUINO15 TOOLS FOUND
+---------------------
+C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools
+
+Directories observed:
+esp-rv32
+esp-x32
+esp32-libs
+esp32c3-libs
+esp32c5-libs
+esp32c6-libs
+esp32h2-libs
+esp32p4-libs
+esp32p4_es-libs
+esp32s2-libs
+esp32s3-libs
+esptool_py
+mklittlefs
+mkspiffs
+openocd-esp32
+riscv32-esp-elf-gdb
+xtensa-esp-elf-gdb
+
+BOOTLOADER FILES FOUND
+----------------------
+For the original ESP32 package:
+...\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\bin\
+
+Files observed:
+bootloader_dio_40m.elf
+bootloader_dio_80m.elf
+bootloader_qio_40m.elf
+bootloader_qio_80m.elf
+
+Other family-specific bootloaders were also present for C3/C5/C6/H2/P4/S2/S3.
+Those do NOT identify the physical board.
+
+ARDUINO-CLI STATUS
+------------------
+Attempted:
+arduino-cli board list
+
+Result:
+arduino-cli is not recognized as a PowerShell command.
+
+Meaning:
+Arduino CLI is not installed or is not on PATH. The Arduino ESP32 core
+is nevertheless installed correctly under Arduino15.
+
+SERIAL DETECTION COMMANDS
+-------------------------
+PowerShell:
+Get-CimInstance Win32_SerialPort |
+    Select-Object DeviceID, Name, Description
+
+Result:
+COM3
+Silicon Labs CP210x USB to UART Bridge (COM3)
+Silicon Labs CP210x USB to UART Bridge
+
+PnP:
+Name: Silicon Labs CP210x USB to UART Bridge (COM3)
+Manufacturer: Silicon Labs
+PNPDeviceID: USB\VID_10C4&PID_EA60\0001
+
+CURRENT VERIFIED BASELINE
+-------------------------
+- Physical chip: ESP32-D0WDQ6 rev 1.1
+- Arduino board: ESP32 Dev Module
+- Arduino core: 3.3.11
+- Arduino variant: esp32
+- Serial port: COM3
+- USB-UART: Silicon Labs CP210x
+- esptool: 5.3.1
+- esptool communication: VERIFIED
+- MAC: FC:E8:C0:E1:A5:EC
+- No flash erase/write was performed during identification.
+
+PUF-SPECIFIC CONTEXT
+--------------------
+The BTP is investigating SRAM-based PUF behavior.
+
+Important distinction:
+A normal runtime C/C++ buffer is not automatically the same thing as
+the power-on/startup SRAM state. Boot ROM, bootloader, startup code and
+runtime initialization may use or initialize SRAM before setup() runs.
+
+Therefore the experiment should distinguish:
+1. Early startup SRAM state.
+2. SRAM after software initialization.
+3. The selected usable SRAM region.
+4. Repeated measurements across resets/boots.
+5. Stable-bit extraction.
+
+Planned analysis:
+- Intra-device stability/reliability.
+- Inter-device uniqueness.
+- Stable-bit selection.
+- Repeated SRAM readings.
+- Eventually compare multiple physical ESP32 devices.
+
+SAFETY / EXPERIMENT RULES
+-------------------------
+Do not assume every SRAM address is safe.
+Do not immediately overwrite or erase flash/bootloader while starting
+the experiment.
+Do not infer the physical chip from the list of installed Arduino variants.
+Do not treat the presence of S2/S3/C3/etc. libraries as board identity.
+
+NEXT-CHAT INSTRUCTION
+---------------------
+Provide this file in the next conversation and say:
+
+"I am continuing my ESP32 SRAM-PUF BTP. This file contains the verified
+chipset and setup information from the previous chat. Use it as the
+hardware/software baseline and continue from the current PUF experiment
+stage."
+
+END

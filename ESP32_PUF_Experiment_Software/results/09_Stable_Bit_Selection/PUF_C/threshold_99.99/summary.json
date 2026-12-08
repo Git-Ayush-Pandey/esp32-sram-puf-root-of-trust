@@ -1,0 +1,36 @@
+{
+  "region": "C",
+  "threshold_percent": 99.99,
+  "threshold": 0.9999,
+  "num_total_bits": 131072,
+  "stable_bits_per_device": {
+    "device_01": 88582,
+    "device_02": 88020,
+    "device_03": 88590,
+    "device_04": 88527,
+    "device_05": 88640,
+    "device_06": 87009,
+    "device_07": 89320,
+    "device_08": 88072,
+    "device_09": 88035
+  },
+  "stable_percentage_per_device": {
+    "device_01": 67.58270263671875,
+    "device_02": 67.1539306640625,
+    "device_03": 67.58880615234375,
+    "device_04": 67.54074096679688,
+    "device_05": 67.626953125,
+    "device_06": 66.38259887695312,
+    "device_07": 68.145751953125,
+    "device_08": 67.193603515625,
+    "device_09": 67.16537475585938
+  },
+  "common_stable_bits_all_devices": 3728,
+  "common_stable_percentage": 2.84423828125,
+  "common_bits_with_device_variation": 3709,
+  "common_bits_identical_all_devices": 19,
+  "mean_common_pairwise_hd_bits": 1830.2222222222222,
+  "mean_common_pairwise_hd_percent": 49.09394372913686,
+  "median_common_pairwise_hd_percent": 49.16845493562232,
+  "mean_candidate_stability": 1.0
+}

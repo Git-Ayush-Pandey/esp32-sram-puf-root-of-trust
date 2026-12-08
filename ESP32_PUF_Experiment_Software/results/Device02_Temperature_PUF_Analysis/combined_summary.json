@@ -1,0 +1,42 @@
+{
+  "99.00": {
+    "threshold_pct": 99.0,
+    "stable_bits_A": 464043,
+    "stable_bits_C": 92606,
+    "total_stable_bits": 556649,
+    "enough_for_4KB_key": true,
+    "enough_for_2KB_key": true
+  },
+  "99.50": {
+    "threshold_pct": 99.5,
+    "stable_bits_A": 446301,
+    "stable_bits_C": 89073,
+    "total_stable_bits": 535374,
+    "enough_for_4KB_key": true,
+    "enough_for_2KB_key": true
+  },
+  "99.90": {
+    "threshold_pct": 99.9,
+    "stable_bits_A": 412291,
+    "stable_bits_C": 82144,
+    "total_stable_bits": 494435,
+    "enough_for_4KB_key": true,
+    "enough_for_2KB_key": true
+  },
+  "99.99": {
+    "threshold_pct": 99.99,
+    "stable_bits_A": 380691,
+    "stable_bits_C": 75746,
+    "total_stable_bits": 456437,
+    "enough_for_4KB_key": true,
+    "enough_for_2KB_key": true
+  },
+  "100.00": {
+    "threshold_pct": 100.0,
+    "stable_bits_A": 380691,
+    "stable_bits_C": 75746,
+    "total_stable_bits": 456437,
+    "enough_for_4KB_key": true,
+    "enough_for_2KB_key": true
+  }
+}

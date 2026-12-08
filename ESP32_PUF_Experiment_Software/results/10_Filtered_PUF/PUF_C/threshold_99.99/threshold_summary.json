@@ -1,0 +1,36 @@
+{
+  "region": "C",
+  "threshold_percent": 99.99,
+  "threshold": 0.9998999999999999,
+  "total_bits_before_filter": 131072,
+  "selected_common_stable_bits": 3728,
+  "selected_percentage": 2.84423828125,
+  "intra_device": {
+    "comparisons": 4495500,
+    "mean_hd_bits": 0.0,
+    "median_hd_bits": 0.0,
+    "std_hd_bits": 0.0,
+    "min_hd_bits": 0,
+    "max_hd_bits": 0,
+    "mean_hd_percent": 0.0,
+    "median_hd_percent": 0.0,
+    "std_hd_percent": 0.0
+  },
+  "inter_device": {
+    "comparisons": 36000000,
+    "mean_hd_bits": 1830.2222222222222,
+    "median_hd_bits": 1833.0,
+    "std_hd_bits": 37.58332306807777,
+    "min_hd_bits": 1742,
+    "max_hd_bits": 1923,
+    "mean_hd_percent": 49.09394372913686,
+    "median_hd_percent": 49.16845493562232,
+    "std_hd_percent": 1.008136348392644
+  },
+  "separation": {
+    "genuine_mean_hd_percent": 0.0,
+    "impostor_mean_hd_percent": 49.09394372913686,
+    "mean_hd_separation_percent": 49.09394372913686,
+    "impostor_to_genuine_ratio": Infinity
+  }
+}

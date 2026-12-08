@@ -1,0 +1,20 @@
+{
+  "device": "device_06",
+  "region": "A",
+  "num_readings": 1000,
+  "num_bits": 655360,
+  "mean_p1": 0.5002071914672852,
+  "median_p1": 0.502,
+  "mean_shannon_entropy": 0.1388621180559531,
+  "median_shannon_entropy": 0.0,
+  "mean_min_entropy": 0.07376652297170407,
+  "median_min_entropy": 0.0,
+  "perfect_shannon_entropy_bits": 96,
+  "zero_shannon_entropy_bits": 434210,
+  "shannon_entropy_ge_0.99": 10465,
+  "shannon_entropy_ge_0.95": 23479,
+  "shannon_entropy_ge_0.90": 33709,
+  "min_entropy_ge_0.99": 609,
+  "min_entropy_ge_0.95": 3106,
+  "min_entropy_ge_0.90": 6345
+}

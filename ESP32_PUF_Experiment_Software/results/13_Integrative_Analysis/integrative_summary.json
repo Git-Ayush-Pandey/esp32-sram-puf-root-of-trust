@@ -1,0 +1,113 @@
+{
+  "project": "ESP32_SRAM_PUF_Experiment",
+  "audit_version": "1.0",
+  "status": "PASS",
+  "dataset_summary": {
+    "num_devices": 9,
+    "readings_per_device": 1000,
+    "total_readings": 9000,
+    "regions": {
+      "PUF_A": {
+        "size_bytes": 81920,
+        "size_bits": 655360,
+        "start_address": "0x3FFC71F8",
+        "end_address": "0x3FFDB1F8"
+      },
+      "PUF_C": {
+        "size_bytes": 16384,
+        "size_bits": 131072,
+        "start_address": "0x3FFB9A20",
+        "end_address": "0x3FFBDA20"
+      }
+    },
+    "total_puf_size_bytes": 98304,
+    "total_puf_size_bits": 786432
+  },
+  "raw_baseline_metrics": {
+    "PUF_A": {
+      "mean_p1": 0.5003301659478081,
+      "variable_bit_percent": 32.705485026041664,
+      "raw_intra_hd_percent": 5.8410099677585565,
+      "raw_inter_hd_percent": 49.56602694168939,
+      "raw_inter_hd_std_percent": 0.39838511316683356,
+      "mean_shannon_entropy": 0.9188492459,
+      "mean_min_entropy": 0.6780352557
+    },
+    "PUF_C": {
+      "mean_p1": 0.5002155371771919,
+      "variable_bit_percent": 32.62439303927951,
+      "raw_intra_hd_percent": 5.837903210149168,
+      "raw_inter_hd_percent": 49.59551522699992,
+      "raw_inter_hd_std_percent": 0.3306337471165461,
+      "mean_shannon_entropy": 0.9192758113,
+      "mean_min_entropy": 0.678642688
+    }
+  },
+  "filtered_candidate_metrics": {
+    "threshold_99_00": {
+      "selected_bits_A": 57658,
+      "selected_bits_C": 11652,
+      "selected_bits_total": 69310,
+      "usable_device_varying_bits_total": 68888,
+      "genuine_mean_hd_percent_A": 0.0865091426,
+      "genuine_mean_hd_percent_C": 0.0860223938,
+      "impostor_mean_hd_percent_A": 49.2766348359,
+      "impostor_mean_hd_percent_C": 49.1512249442,
+      "observed_eer_percent": 0.0,
+      "roc_auc": 1.0,
+      "supports_4kib": true
+    },
+    "threshold_99_50": {
+      "selected_bits_A": 44006,
+      "selected_bits_C": 8904,
+      "selected_bits_total": 52910,
+      "usable_device_varying_bits_total": 52587,
+      "genuine_mean_hd_percent_A": 0.0417593529,
+      "genuine_mean_hd_percent_C": 0.0422122582,
+      "impostor_mean_hd_percent_A": 49.247015762,
+      "impostor_mean_hd_percent_C": 49.0784748746,
+      "observed_eer_percent": 0.0,
+      "roc_auc": 1.0,
+      "supports_4kib": true
+    },
+    "threshold_99_90": {
+      "selected_bits_A": 26573,
+      "selected_bits_C": 5373,
+      "selected_bits_total": 31946,
+      "usable_device_varying_bits_total": 31749,
+      "genuine_mean_hd_percent_A": 0.007784008,
+      "genuine_mean_hd_percent_C": 0.0079988419,
+      "impostor_mean_hd_percent_A": 49.2344717148,
+      "impostor_mean_hd_percent_C": 49.0840178009,
+      "observed_eer_percent": 0.0,
+      "roc_auc": 1.0,
+      "supports_4kib": "marginal"
+    },
+    "threshold_99_99": {
+      "selected_bits_A": 18639,
+      "selected_bits_C": 3728,
+      "selected_bits_total": 22367,
+      "usable_device_varying_bits_total": 22234,
+      "genuine_mean_hd_percent_A": 0.0,
+      "genuine_mean_hd_percent_C": 0.0,
+      "impostor_mean_hd_percent_A": 49.1785443902,
+      "impostor_mean_hd_percent_C": 49.0939437291,
+      "observed_eer_percent": 0.0,
+      "roc_auc": 1.0,
+      "supports_4kib": false
+    }
+  },
+  "recommendations": {
+    "recommended_primary_threshold": 99.50,
+    "recommended_alternative_threshold": 99.00,
+    "recommended_memory_regions": ["PUF_A", "PUF_C"],
+    "expected_4kib_margin_overhead_percent": 60.48,
+    "target_cryptographic_key_length_bits": 256,
+    "next_phase_deliverables": [
+      "Fuzzy Extractor BCH(255,k,t) implementation in firmware",
+      "HKDF cryptographic entropy smoothing",
+      "Thermal chamber sweeps (-40C to +85C)",
+      "Supply voltage fluctuation characterization"
+    ]
+  }
+}

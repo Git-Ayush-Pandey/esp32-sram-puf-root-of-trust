@@ -1,0 +1,23 @@
+{
+    "number_of_readings": 1000,
+    "number_of_bits": 131072,
+    "total_bits_observed": 131072000,
+    "total_ones": 65505555,
+    "total_zeros": 65566445,
+    "overall_p_one": 0.4997677230834961,
+    "overall_p_zero": 0.500232276916504,
+    "always_zero_bits": 44023,
+    "always_one_bits": 44049,
+    "variable_bits": 43000,
+    "always_zero_percentage": 33.586883544921875,
+    "always_one_percentage": 33.606719970703125,
+    "variable_percentage": 32.806396484375,
+    "p_one_mean": 0.4997677230834961,
+    "p_one_median": 0.497,
+    "p_one_std": 0.46995246867084783,
+    "p_one_min": 0.0,
+    "p_one_max": 1.0,
+    "region": "C",
+    "size_bytes": 16384,
+    "size_bits": 131072
+}

@@ -1,0 +1,47 @@
+{
+  "region": "A",
+  "total_bits": 655360,
+  "total_bits_expected": 655360,
+  "num_readings": 1000,
+  "mean_stability": 0.9584262176513672,
+  "median_stability": 1.0,
+  "std_stability": 0.10268236492407412,
+  "min_stability": 0.5,
+  "max_stability": 1.0,
+  "p01_stability": 0.537,
+  "p05_stability": 0.682,
+  "p25_stability": 0.993,
+  "p75_stability": 1.0,
+  "p95_stability": 1.0,
+  "p99_stability": 1.0,
+  "mean_p1": 0.49903297729492185,
+  "median_p1": 0.491,
+  "mean_flip_rate": 0.041573782348632814,
+  "median_flip_rate": 0.0,
+  "thresholds": {
+    "99.00%": {
+      "threshold": 0.99,
+      "threshold_percent": 99.0,
+      "stable_bits": 500139,
+      "stable_percentage": 76.31515502929688
+    },
+    "99.50%": {
+      "threshold": 0.995,
+      "threshold_percent": 99.5,
+      "stable_bits": 485146,
+      "stable_percentage": 74.02740478515625
+    },
+    "99.90%": {
+      "threshold": 0.999,
+      "threshold_percent": 99.9,
+      "stable_bits": 458989,
+      "stable_percentage": 70.03616333007812
+    },
+    "99.99%": {
+      "threshold": 0.9999,
+      "threshold_percent": 99.99,
+      "stable_bits": 441557,
+      "stable_percentage": 67.37625122070312
+    }
+  }
+}

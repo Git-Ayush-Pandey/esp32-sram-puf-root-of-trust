@@ -1,0 +1,1646 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+
+
+================================================
+          ESP32 SRAM RECONNAISSANCE
+================================================
+
+Purpose:
+Discover usable internal SRAM before PUF extraction.
+No permanent memory reservation is performed.
+
+================================================
+              SYSTEM INFORMATION
+================================================
+Chip model           : ESP32
+Chip revision        : 101
+CPU cores            : 2
+CPU frequency        : 240 MHz
+Flash size           : 4194304 bytes (4.00 MB)
+SDK version          : v5.5.5
+Reset reason         : 1
+Internal RAM total   : 377756 bytes (368.90 KB)
+Internal RAM free    : 331236 bytes (323.47 KB)
+PSRAM total          : 0 bytes (0.00 KB)
+PSRAM free           : 0 bytes (0.00 KB)
+
+================================================
+                 GENERAL HEAP
+================================================
+Total heap           : 377756 bytes (368.90 KB)
+Free heap            : 331236 bytes (323.47 KB)
+Minimum free heap    : 299400 bytes (292.38 KB)
+Largest free block   : 110580 bytes (107.99 KB)
+Used heap            : 46520 bytes (45.43 KB)
+Free percentage      : 87.69 %
+
+================================================
+          MEMORY CAPABILITY INFORMATION
+================================================
+
+[8-BIT / BYTE ADDRESSABLE]
+Total                : 309776 bytes (302.52 KB)
+Free                 : 264176 bytes (257.98 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+[INTERNAL MEMORY]
+Total                : 377756 bytes (368.90 KB)
+Free                 : 331236 bytes (323.47 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+[DMA CAPABLE]
+Total                : 309776 bytes (302.52 KB)
+Free                 : 264176 bytes (257.98 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+[EXECUTABLE MEMORY]
+Total                : 196892 bytes (192.28 KB)
+Free                 : 194660 bytes (190.10 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+================================================
+              HEAP REGION INFORMATION
+================================================
+
+This section reports the current heap allocator state.
+It does NOT directly expose physical SRAM boundaries.
+
+Total free bytes     : 264176
+Total allocated      : 38556
+Largest free block   : 110580
+Minimum free bytes   : 232384
+Allocated blocks     : 96
+Free blocks          : 12
+
+NOTE:
+Allocator statistics describe managed heap memory.
+They do NOT by themselves prove PUF suitability.
+
+================================================
+             HEAP STABILITY OBSERVATION
+================================================
+
+Taking 10 observations...
+Sample 01 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 02 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 03 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 04 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 05 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 06 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 07 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 08 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 09 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 10 | Free:   264176 bytes | Largest:   110580 bytes
+
+================================================
+          CONTIGUOUS BLOCK RECON
+================================================
+
+Capability: MALLOC_CAP_8BIT
+
+-----------------------------------------------
+REQUEST              : 4096 bytes (4.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFAE89C
+END ADDRESS          : 0x3FFAF89B
+BLOCK SIZE           : 4096 bytes (4.00 KB)
+Free after           : 259564 bytes (253.48 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 8192 bytes (8.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFB2A50
+END ADDRESS          : 0x3FFB4A4F
+BLOCK SIZE           : 8192 bytes (8.00 KB)
+Free after           : 255468 bytes (249.48 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 16384 bytes (16.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFCA53F
+BLOCK SIZE           : 16384 bytes (16.00 KB)
+Free after           : 246764 bytes (240.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 24576 bytes (24.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFCC53F
+BLOCK SIZE           : 24576 bytes (24.00 KB)
+Free after           : 238572 bytes (232.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 32768 bytes (32.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFCE53F
+BLOCK SIZE           : 32768 bytes (32.00 KB)
+Free after           : 229356 bytes (223.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 40960 bytes (40.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD053F
+BLOCK SIZE           : 40960 bytes (40.00 KB)
+Free after           : 221164 bytes (215.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 49152 bytes (48.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD253F
+BLOCK SIZE           : 49152 bytes (48.00 KB)
+Free after           : 212972 bytes (207.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 57344 bytes (56.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD453F
+BLOCK SIZE           : 57344 bytes (56.00 KB)
+Free after           : 204780 bytes (199.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 65536 bytes (64.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD653F
+BLOCK SIZE           : 65536 bytes (64.00 KB)
+Free after           : 194540 bytes (189.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 73728 bytes (72.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD853F
+BLOCK SIZE           : 73728 bytes (72.00 KB)
+Free after           : 186348 bytes (181.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 81920 bytes (80.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFDA53F
+BLOCK SIZE           : 81920 bytes (80.00 KB)
+Free after           : 178156 bytes (173.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 90112 bytes (88.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFDC53F
+BLOCK SIZE           : 90112 bytes (88.00 KB)
+Free after           : 169964 bytes (165.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 98304 bytes (96.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFDE53F
+BLOCK SIZE           : 98304 bytes (96.00 KB)
+Free after           : 161772 bytes (157.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 102400 bytes (100.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFE46C4
+END ADDRESS          : 0x3FFFD6C3
+BLOCK SIZE           : 102400 bytes (100.00 KB)
+Free after           : 157676 bytes (153.98 KB)
+Largest after        : 102388 bytes (99.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 106496 bytes (104.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFE46C4
+END ADDRESS          : 0x3FFFE6C3
+BLOCK SIZE           : 106496 bytes (104.00 KB)
+Free after           : 153580 bytes (149.98 KB)
+Largest after        : 102388 bytes (99.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 110592 bytes (108.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : FAILED
+Reason               : No suitable block
+
+-----------------------------------------------
+REQUEST              : 114688 bytes (112.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : FAILED
+Reason               : No suitable block
+
+-----------------------------------------------
+REQUEST              : 122880 bytes (120.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : FAILED
+Reason               : No suitable block
+
+================================================
+       MAXIMUM CONTIGUOUS BLOCK SEARCH
+================================================
+Allocator reports largest block: 110580 bytes
+Approximately: 107.99 KB
+
+-----------------------------------------------
+MAX SUCCESSFUL BLOCK : 109568 bytes
+MAX SUCCESSFUL BLOCK : 107.00 KB
+-----------------------------------------------
+
+================================================
+       CONSERVATIVE RESERVATION ANALYSIS
+================================================
+Maximum tested block : 109568 bytes (107.00 KB)
+
+Candidate reservation levels:
+50% reservation       : 54784 bytes (53.50 KB)
+60% reservation       : 65740 bytes (64.20 KB)
+70% reservation       : 76697 bytes (74.90 KB)
+75% reservation       : 82176 bytes (80.25 KB)
+
+IMPORTANT:
+These values are NOT yet safe PUF reservation sizes.
+They must be validated using repeated boot/reset tests.
+
+
+================================================
+           RECONNAISSANCE SUMMARY
+================================================
+8-bit free memory       : 264176 bytes (257.98 KB)
+Largest free block      : 110580 bytes (107.99 KB)
+Largest tested block    : 109568 bytes (107.00 KB)
+
+CURRENT CONCLUSION:
+At least 100 KB contiguous allocation is currently possible.
+
+NEXT RESEARCH STEP:
+1. Identify actual SRAM/heap region boundaries.
+2. Determine which region contains candidate blocks.
+3. Repeat after reset/power-cycle.
+4. Determine stable SRAM locations.
+5. Only then select the PUF reservation window.
+
+NO MEMORY HAS BEEN PERMANENTLY RESERVED.
+================================================
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+
+================================================
+       ESP32 CONTIGUOUS SRAM BLOCK MAP
+================================================
+
+Strategy:
+1. Start at 108 KB
+2. Decrease request by 1 KB
+3. KEEP every successful allocation
+4. Never release successful blocks
+5. Record address and size of every block
+
+Initial free 8-bit heap : 261368 bytes (255.24 KB)
+Initial largest block   : 110580 bytes (107.99 KB)
+
+================================================
+              ALLOCATION SEARCH
+================================================
+
+Trying 108 KB (110592 bytes)...
+FAILED: 108 KB -- no suitable contiguous block
+
+Trying 107 KB (109568 bytes)...
+-----------------------------------------------
+BLOCK 01
+Requested size : 109568 bytes (107.00 KB)
+START ADDRESS  : 0x3FFE46C4
+END ADDRESS    : 0x3FFFF2C3
+BLOCK SIZE     : 109568 bytes (107.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 150508 bytes (146.98 KB)
+Largest free block  : 98292 bytes (95.99 KB)
+
+Trying 106 KB (108544 bytes)...
+FAILED: 106 KB -- no suitable contiguous block
+
+Trying 105 KB (107520 bytes)...
+FAILED: 105 KB -- no suitable contiguous block
+
+Trying 104 KB (106496 bytes)...
+FAILED: 104 KB -- no suitable contiguous block
+
+Trying 103 KB (105472 bytes)...
+FAILED: 103 KB -- no suitable contiguous block
+
+Trying 102 KB (104448 bytes)...
+FAILED: 102 KB -- no suitable contiguous block
+
+Trying 101 KB (103424 bytes)...
+FAILED: 101 KB -- no suitable contiguous block
+
+Trying 100 KB (102400 bytes)...
+FAILED: 100 KB -- no suitable contiguous block
+
+Trying 99 KB (101376 bytes)...
+FAILED: 99 KB -- no suitable contiguous block
+
+Trying 98 KB (100352 bytes)...
+FAILED: 98 KB -- no suitable contiguous block
+
+Trying 97 KB (99328 bytes)...
+FAILED: 97 KB -- no suitable contiguous block
+
+Trying 96 KB (98304 bytes)...
+FAILED: 96 KB -- no suitable contiguous block
+
+Trying 95 KB (97280 bytes)...
+-----------------------------------------------
+BLOCK 02
+Requested size : 97280 bytes (95.00 KB)
+START ADDRESS  : 0x3FFC7140
+END ADDRESS    : 0x3FFDED3F
+BLOCK SIZE     : 97280 bytes (95.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 52200 bytes (50.98 KB)
+Largest free block  : 16372 bytes (15.99 KB)
+
+Trying 94 KB (96256 bytes)...
+FAILED: 94 KB -- no suitable contiguous block
+
+Trying 93 KB (95232 bytes)...
+FAILED: 93 KB -- no suitable contiguous block
+
+Trying 92 KB (94208 bytes)...
+FAILED: 92 KB -- no suitable contiguous block
+
+Trying 91 KB (93184 bytes)...
+FAILED: 91 KB -- no suitable contiguous block
+
+Trying 90 KB (92160 bytes)...
+FAILED: 90 KB -- no suitable contiguous block
+
+Trying 89 KB (91136 bytes)...
+FAILED: 89 KB -- no suitable contiguous block
+
+Trying 88 KB (90112 bytes)...
+FAILED: 88 KB -- no suitable contiguous block
+
+Trying 87 KB (89088 bytes)...
+FAILED: 87 KB -- no suitable contiguous block
+
+Trying 86 KB (88064 bytes)...
+FAILED: 86 KB -- no suitable contiguous block
+
+Trying 85 KB (87040 bytes)...
+FAILED: 85 KB -- no suitable contiguous block
+
+Trying 84 KB (86016 bytes)...
+FAILED: 84 KB -- no suitable contiguous block
+
+Trying 83 KB (84992 bytes)...
+FAILED: 83 KB -- no suitable contiguous block
+
+Trying 82 KB (83968 bytes)...
+FAILED: 82 KB -- no suitable contiguous block
+
+Trying 81 KB (82944 bytes)...
+FAILED: 81 KB -- no suitable contiguous block
+
+Trying 80 KB (81920 bytes)...
+FAILED: 80 KB -- no suitable contiguous block
+
+Trying 79 KB (80896 bytes)...
+FAILED: 79 KB -- no suitable contiguous block
+
+Trying 78 KB (79872 bytes)...
+FAILED: 78 KB -- no suitable contiguous block
+
+Trying 77 KB (78848 bytes)...
+FAILED: 77 KB -- no suitable contiguous block
+
+Trying 76 KB (77824 bytes)...
+FAILED: 76 KB -- no suitable contiguous block
+
+Trying 75 KB (76800 bytes)...
+FAILED: 75 KB -- no suitable contiguous block
+
+Trying 74 KB (75776 bytes)...
+FAILED: 74 KB -- no suitable contiguous block
+
+Trying 73 KB (74752 bytes)...
+FAILED: 73 KB -- no suitable contiguous block
+
+Trying 72 KB (73728 bytes)...
+FAILED: 72 KB -- no suitable contiguous block
+
+Trying 71 KB (72704 bytes)...
+FAILED: 71 KB -- no suitable contiguous block
+
+Trying 70 KB (71680 bytes)...
+FAILED: 70 KB -- no suitable contiguous block
+
+Trying 69 KB (70656 bytes)...
+FAILED: 69 KB -- no suitable contiguous block
+
+Trying 68 KB (69632 bytes)...
+FAILED: 68 KB -- no suitable contiguous block
+
+Trying 67 KB (68608 bytes)...
+FAILED: 67 KB -- no suitable contiguous block
+
+Trying 66 KB (67584 bytes)...
+FAILED: 66 KB -- no suitable contiguous block
+
+Trying 65 KB (66560 bytes)...
+FAILED: 65 KB -- no suitable contiguous block
+
+Trying 64 KB (65536 bytes)...
+FAILED: 64 KB -- no suitable contiguous block
+
+Trying 63 KB (64512 bytes)...
+FAILED: 63 KB -- no suitable contiguous block
+
+Trying 62 KB (63488 bytes)...
+FAILED: 62 KB -- no suitable contiguous block
+
+Trying 61 KB (62464 bytes)...
+FAILED: 61 KB -- no suitable contiguous block
+
+Trying 60 KB (61440 bytes)...
+FAILED: 60 KB -- no suitable contiguous block
+
+Trying 59 KB (60416 bytes)...
+FAILED: 59 KB -- no suitable contiguous block
+
+Trying 58 KB (59392 bytes)...
+FAILED: 58 KB -- no suitable contiguous block
+
+Trying 57 KB (58368 bytes)...
+FAILED: 57 KB -- no suitable contiguous block
+
+Trying 56 KB (57344 bytes)...
+FAILED: 56 KB -- no suitable contiguous block
+
+Trying 55 KB (56320 bytes)...
+FAILED: 55 KB -- no suitable contiguous block
+
+Trying 54 KB (55296 bytes)...
+FAILED: 54 KB -- no suitable contiguous block
+
+Trying 53 KB (54272 bytes)...
+FAILED: 53 KB -- no suitable contiguous block
+
+Trying 52 KB (53248 bytes)...
+FAILED: 52 KB -- no suitable contiguous block
+
+Trying 51 KB (52224 bytes)...
+FAILED: 51 KB -- no suitable contiguous block
+
+Trying 50 KB (51200 bytes)...
+FAILED: 50 KB -- no suitable contiguous block
+
+Trying 49 KB (50176 bytes)...
+FAILED: 49 KB -- no suitable contiguous block
+
+Trying 48 KB (49152 bytes)...
+FAILED: 48 KB -- no suitable contiguous block
+
+Trying 47 KB (48128 bytes)...
+FAILED: 47 KB -- no suitable contiguous block
+
+Trying 46 KB (47104 bytes)...
+FAILED: 46 KB -- no suitable contiguous block
+
+Trying 45 KB (46080 bytes)...
+FAILED: 45 KB -- no suitable contiguous block
+
+Trying 44 KB (45056 bytes)...
+FAILED: 44 KB -- no suitable contiguous block
+
+Trying 43 KB (44032 bytes)...
+FAILED: 43 KB -- no suitable contiguous block
+
+Trying 42 KB (43008 bytes)...
+FAILED: 42 KB -- no suitable contiguous block
+
+Trying 41 KB (41984 bytes)...
+FAILED: 41 KB -- no suitable contiguous block
+
+Trying 40 KB (40960 bytes)...
+FAILED: 40 KB -- no suitable contiguous block
+
+Trying 39 KB (39936 bytes)...
+FAILED: 39 KB -- no suitable contiguous block
+
+Trying 38 KB (38912 bytes)...
+FAILED: 38 KB -- no suitable contiguous block
+
+Trying 37 KB (37888 bytes)...
+FAILED: 37 KB -- no suitable contiguous block
+
+Trying 36 KB (36864 bytes)...
+FAILED: 36 KB -- no suitable contiguous block
+
+Trying 35 KB (35840 bytes)...
+FAILED: 35 KB -- no suitable contiguous block
+
+Trying 34 KB (34816 bytes)...
+FAILED: 34 KB -- no suitable contiguous block
+
+Trying 33 KB (33792 bytes)...
+FAILED: 33 KB -- no suitable contiguous block
+
+Trying 32 KB (32768 bytes)...
+FAILED: 32 KB -- no suitable contiguous block
+
+Trying 31 KB (31744 bytes)...
+FAILED: 31 KB -- no suitable contiguous block
+
+Trying 30 KB (30720 bytes)...
+FAILED: 30 KB -- no suitable contiguous block
+
+Trying 29 KB (29696 bytes)...
+FAILED: 29 KB -- no suitable contiguous block
+
+Trying 28 KB (28672 bytes)...
+FAILED: 28 KB -- no suitable contiguous block
+
+Trying 27 KB (27648 bytes)...
+FAILED: 27 KB -- no suitable contiguous block
+
+Trying 26 KB (26624 bytes)...
+FAILED: 26 KB -- no suitable contiguous block
+
+Trying 25 KB (25600 bytes)...
+FAILED: 25 KB -- no suitable contiguous block
+
+Trying 24 KB (24576 bytes)...
+FAILED: 24 KB -- no suitable contiguous block
+
+Trying 23 KB (23552 bytes)...
+FAILED: 23 KB -- no suitable contiguous block
+
+Trying 22 KB (22528 bytes)...
+FAILED: 22 KB -- no suitable contiguous block
+
+Trying 21 KB (21504 bytes)...
+FAILED: 21 KB -- no suitable contiguous block
+
+Trying 20 KB (20480 bytes)...
+FAILED: 20 KB -- no suitable contiguous block
+
+Trying 19 KB (19456 bytes)...
+FAILED: 19 KB -- no suitable contiguous block
+
+Trying 18 KB (18432 bytes)...
+FAILED: 18 KB -- no suitable contiguous block
+
+Trying 17 KB (17408 bytes)...
+FAILED: 17 KB -- no suitable contiguous block
+
+Trying 16 KB (16384 bytes)...
+FAILED: 16 KB -- no suitable contiguous block
+
+Trying 15 KB (15360 bytes)...
+-----------------------------------------------
+BLOCK 03
+Requested size : 15360 bytes (15.00 KB)
+START ADDRESS  : 0x3FFB2A50
+END ADDRESS    : 0x3FFB664F
+BLOCK SIZE     : 15360 bytes (15.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 36324 bytes (35.47 KB)
+Largest free block  : 14324 bytes (13.99 KB)
+
+Trying 14 KB (14336 bytes)...
+FAILED: 14 KB -- no suitable contiguous block
+
+Trying 13 KB (13312 bytes)...
+-----------------------------------------------
+BLOCK 04
+Requested size : 13312 bytes (13.00 KB)
+START ADDRESS  : 0x3FFE05EC
+END ADDRESS    : 0x3FFE39EB
+BLOCK SIZE     : 13312 bytes (13.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 21984 bytes (21.47 KB)
+Largest free block  : 5620 bytes (5.49 KB)
+
+Trying 12 KB (12288 bytes)...
+FAILED: 12 KB -- no suitable contiguous block
+
+Trying 11 KB (11264 bytes)...
+FAILED: 11 KB -- no suitable contiguous block
+
+Trying 10 KB (10240 bytes)...
+FAILED: 10 KB -- no suitable contiguous block
+
+Trying 9 KB (9216 bytes)...
+FAILED: 9 KB -- no suitable contiguous block
+
+Trying 8 KB (8192 bytes)...
+FAILED: 8 KB -- no suitable contiguous block
+
+Trying 7 KB (7168 bytes)...
+FAILED: 7 KB -- no suitable contiguous block
+
+Trying 6 KB (6144 bytes)...
+FAILED: 6 KB -- no suitable contiguous block
+
+Trying 5 KB (5120 bytes)...
+-----------------------------------------------
+BLOCK 05
+Requested size : 5120 bytes (5.00 KB)
+START ADDRESS  : 0x3FFAE89C
+END ADDRESS    : 0x3FFAFC9B
+BLOCK SIZE     : 5120 bytes (5.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 16348 bytes (15.96 KB)
+Largest free block  : 4852 bytes (4.74 KB)
+
+Trying 4 KB (4096 bytes)...
+-----------------------------------------------
+BLOCK 06
+Requested size : 4096 bytes (4.00 KB)
+START ADDRESS  : 0x3FFC413C
+END ADDRESS    : 0x3FFC513B
+BLOCK SIZE     : 4096 bytes (4.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 11992 bytes (11.71 KB)
+Largest free block  : 3700 bytes (3.61 KB)
+
+Trying 3 KB (3072 bytes)...
+-----------------------------------------------
+BLOCK 07
+Requested size : 3072 bytes (3.00 KB)
+START ADDRESS  : 0x3FFDF144
+END ADDRESS    : 0x3FFDFD43
+BLOCK SIZE     : 3072 bytes (3.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 8788 bytes (8.58 KB)
+Largest free block  : 3060 bytes (2.99 KB)
+
+Trying 2 KB (2048 bytes)...
+-----------------------------------------------
+BLOCK 08
+Requested size : 2048 bytes (2.00 KB)
+START ADDRESS  : 0x3FFB8D68
+END ADDRESS    : 0x3FFB9567
+BLOCK SIZE     : 2048 bytes (2.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 6480 bytes (6.33 KB)
+Largest free block  : 2292 bytes (2.24 KB)
+
+Trying 1 KB (1024 bytes)...
+-----------------------------------------------
+BLOCK 09
+Requested size : 1024 bytes (1.00 KB)
+START ADDRESS  : 0x3FFFF6C8
+END ADDRESS    : 0x3FFFFAC7
+BLOCK SIZE     : 1024 bytes (1.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 5388 bytes (5.26 KB)
+Largest free block  : 1204 bytes (1.18 KB)
+
+================================================
+             FINAL BLOCK MAP
+================================================
+BLOCK 01 | START: 0x3FFE46C4 | END: 0x3FFFF2C3 | SIZE: 109568 bytes (107.00 KB)
+BLOCK 02 | START: 0x3FFC7140 | END: 0x3FFDED3F | SIZE: 97280 bytes (95.00 KB)
+BLOCK 03 | START: 0x3FFB2A50 | END: 0x3FFB664F | SIZE: 15360 bytes (15.00 KB)
+BLOCK 04 | START: 0x3FFE05EC | END: 0x3FFE39EB | SIZE: 13312 bytes (13.00 KB)
+BLOCK 05 | START: 0x3FFAE89C | END: 0x3FFAFC9B | SIZE: 5120 bytes (5.00 KB)
+BLOCK 06 | START: 0x3FFC413C | END: 0x3FFC513B | SIZE: 4096 bytes (4.00 KB)
+BLOCK 07 | START: 0x3FFDF144 | END: 0x3FFDFD43 | SIZE: 3072 bytes (3.00 KB)
+BLOCK 08 | START: 0x3FFB8D68 | END: 0x3FFB9567 | SIZE: 2048 bytes (2.00 KB)
+BLOCK 09 | START: 0x3FFFF6C8 | END: 0x3FFFFAC7 | SIZE: 1024 bytes (1.00 KB)
+
+================================================
+                 SUMMARY
+================================================
+Successful blocks : 9
+Total allocated   : 250880 bytes (245.00 KB)
+Free heap left    : 5388 bytes (5.26 KB)
+Largest block left: 1204 bytes (1.18 KB)
+
+NOTE:
+All successful allocations remain allocated.
+They are intentionally NOT released.
+================================================
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+
+================================================
+       ESP32 CONTIGUOUS SRAM BLOCK MAP
+================================================
+
+Strategy:
+1. Start at 108 KB
+2. Decrease request by 1 KB
+3. KEEP every successful allocation
+4. Never release successful blocks
+5. Record address and size of every block
+
+Initial free 8-bit heap : 261368 bytes (255.24 KB)
+Initial largest block   : 110580 bytes (107.99 KB)
+
+================================================
+              ALLOCATION SEARCH
+================================================
+
+Trying 108 KB (110592 bytes)...
+FAILED: 108 KB -- no suitable contiguous block
+
+Trying 107 KB (109568 bytes)...
+-----------------------------------------------
+BLOCK 01
+Requested size : 109568 bytes (107.00 KB)
+START ADDRESS  : 0x3FFE46C4
+END ADDRESS    : 0x3FFFF2C3
+BLOCK SIZE     : 109568 bytes (107.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 150508 bytes (146.98 KB)
+Largest free block  : 98292 bytes (95.99 KB)
+
+Trying 106 KB (108544 bytes)...
+FAILED: 106 KB -- no suitable contiguous block
+
+Trying 105 KB (107520 bytes)...
+FAILED: 105 KB -- no suitable contiguous block
+
+Trying 104 KB (106496 bytes)...
+FAILED: 104 KB -- no suitable contiguous block
+
+Trying 103 KB (105472 bytes)...
+FAILED: 103 KB -- no suitable contiguous block
+
+Trying 102 KB (104448 bytes)...
+FAILED: 102 KB -- no suitable contiguous block
+
+Trying 101 KB (103424 bytes)...
+FAILED: 101 KB -- no suitable contiguous block
+
+Trying 100 KB (102400 bytes)...
+FAILED: 100 KB -- no suitable contiguous block
+
+Trying 99 KB (101376 bytes)...
+FAILED: 99 KB -- no suitable contiguous block
+
+Trying 98 KB (100352 bytes)...
+FAILED: 98 KB -- no suitable contiguous block
+
+Trying 97 KB (99328 bytes)...
+FAILED: 97 KB -- no suitable contiguous block
+
+Trying 96 KB (98304 bytes)...
+FAILED: 96 KB -- no suitable contiguous block
+
+Trying 95 KB (97280 bytes)...
+-----------------------------------------------
+BLOCK 02
+Requested size : 97280 bytes (95.00 KB)
+START ADDRESS  : 0x3FFC7140
+END ADDRESS    : 0x3FFDED3F
+BLOCK SIZE     : 97280 bytes (95.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 52200 bytes (50.98 KB)
+Largest free block  : 16372 bytes (15.99 KB)
+
+Trying 94 KB (96256 bytes)...
+FAILED: 94 KB -- no suitable contiguous block
+
+Trying 93 KB (95232 bytes)...
+FAILED: 93 KB -- no suitable contiguous block
+
+Trying 92 KB (94208 bytes)...
+FAILED: 92 KB -- no suitable contiguous block
+
+Trying 91 KB (93184 bytes)...
+FAILED: 91 KB -- no suitable contiguous block
+
+Trying 90 KB (92160 bytes)...
+FAILED: 90 KB -- no suitable contiguous block
+
+Trying 89 KB (91136 bytes)...
+FAILED: 89 KB -- no suitable contiguous block
+
+Trying 88 KB (90112 bytes)...
+FAILED: 88 KB -- no suitable contiguous block
+
+Trying 87 KB (89088 bytes)...
+FAILED: 87 KB -- no suitable contiguous block
+
+Trying 86 KB (88064 bytes)...
+FAILED: 86 KB -- no suitable contiguous block
+
+Trying 85 KB (87040 bytes)...
+FAILED: 85 KB -- no suitable contiguous block
+
+Trying 84 KB (86016 bytes)...
+FAILED: 84 KB -- no suitable contiguous block
+
+Trying 83 KB (84992 bytes)...
+FAILED: 83 KB -- no suitable contiguous block
+
+Trying 82 KB (83968 bytes)...
+FAILED: 82 KB -- no suitable contiguous block
+
+Trying 81 KB (82944 bytes)...
+FAILED: 81 KB -- no suitable contiguous block
+
+Trying 80 KB (81920 bytes)...
+FAILED: 80 KB -- no suitable contiguous block
+
+Trying 79 KB (80896 bytes)...
+FAILED: 79 KB -- no suitable contiguous block
+
+Trying 78 KB (79872 bytes)...
+FAILED: 78 KB -- no suitable contiguous block
+
+Trying 77 KB (78848 bytes)...
+FAILED: 77 KB -- no suitable contiguous block
+
+Trying 76 KB (77824 bytes)...
+FAILED: 76 KB -- no suitable contiguous block
+
+Trying 75 KB (76800 bytes)...
+FAILED: 75 KB -- no suitable contiguous block
+
+Trying 74 KB (75776 bytes)...
+FAILED: 74 KB -- no suitable contiguous block
+
+Trying 73 KB (74752 bytes)...
+FAILED: 73 KB -- no suitable contiguous block
+
+Trying 72 KB (73728 bytes)...
+FAILED: 72 KB -- no suitable contiguous block
+
+Trying 71 KB (72704 bytes)...
+FAILED: 71 KB -- no suitable contiguous block
+
+Trying 70 KB (71680 bytes)...
+FAILED: 70 KB -- no suitable contiguous block
+
+Trying 69 KB (70656 bytes)...
+FAILED: 69 KB -- no suitable contiguous block
+
+Trying 68 KB (69632 bytes)...
+FAILED: 68 KB -- no suitable contiguous block
+
+Trying 67 KB (68608 bytes)...
+FAILED: 67 KB -- no suitable contiguous block
+
+Trying 66 KB (67584 bytes)...
+FAILED: 66 KB -- no suitable contiguous block
+
+Trying 65 KB (66560 bytes)...
+FAILED: 65 KB -- no suitable contiguous block
+
+Trying 64 KB (65536 bytes)...
+FAILED: 64 KB -- no suitable contiguous block
+
+Trying 63 KB (64512 bytes)...
+FAILED: 63 KB -- no suitable contiguous block
+
+Trying 62 KB (63488 bytes)...
+FAILED: 62 KB -- no suitable contiguous block
+
+Trying 61 KB (62464 bytes)...
+FAILED: 61 KB -- no suitable contiguous block
+
+Trying 60 KB (61440 bytes)...
+FAILED: 60 KB -- no suitable contiguous block
+
+Trying 59 KB (60416 bytes)...
+FAILED: 59 KB -- no suitable contiguous block
+
+Trying 58 KB (59392 bytes)...
+FAILED: 58 KB -- no suitable contiguous block
+
+Trying 57 KB (58368 bytes)...
+FAILED: 57 KB -- no suitable contiguous block
+
+Trying 56 KB (57344 bytes)...
+FAILED: 56 KB -- no suitable contiguous block
+
+Trying 55 KB (56320 bytes)...
+FAILED: 55 KB -- no suitable contiguous block
+
+Trying 54 KB (55296 bytes)...
+FAILED: 54 KB -- no suitable contiguous block
+
+Trying 53 KB (54272 bytes)...
+FAILED: 53 KB -- no suitable contiguous block
+
+Trying 52 KB (53248 bytes)...
+FAILED: 52 KB -- no suitable contiguous block
+
+Trying 51 KB (52224 bytes)...
+FAILED: 51 KB -- no suitable contiguous block
+
+Trying 50 KB (51200 bytes)...
+FAILED: 50 KB -- no suitable contiguous block
+
+Trying 49 KB (50176 bytes)...
+FAILED: 49 KB -- no suitable contiguous block
+
+Trying 48 KB (49152 bytes)...
+FAILED: 48 KB -- no suitable contiguous block
+
+Trying 47 KB (48128 bytes)...
+FAILED: 47 KB -- no suitable contiguous block
+
+Trying 46 KB (47104 bytes)...
+FAILED: 46 KB -- no suitable contiguous block
+
+Trying 45 KB (46080 bytes)...
+FAILED: 45 KB -- no suitable contiguous block
+
+Trying 44 KB (45056 bytes)...
+FAILED: 44 KB -- no suitable contiguous block
+
+Trying 43 KB (44032 bytes)...
+FAILED: 43 KB -- no suitable contiguous block
+
+Trying 42 KB (43008 bytes)...
+FAILED: 42 KB -- no suitable contiguous block
+
+Trying 41 KB (41984 bytes)...
+FAILED: 41 KB -- no suitable contiguous block
+
+Trying 40 KB (40960 bytes)...
+FAILED: 40 KB -- no suitable contiguous block
+
+Trying 39 KB (39936 bytes)...
+FAILED: 39 KB -- no suitable contiguous block
+
+Trying 38 KB (38912 bytes)...
+FAILED: 38 KB -- no suitable contiguous block
+
+Trying 37 KB (37888 bytes)...
+FAILED: 37 KB -- no suitable contiguous block
+
+Trying 36 KB (36864 bytes)...
+FAILED: 36 KB -- no suitable contiguous block
+
+Trying 35 KB (35840 bytes)...
+FAILED: 35 KB -- no suitable contiguous block
+
+Trying 34 KB (34816 bytes)...
+FAILED: 34 KB -- no suitable contiguous block
+
+Trying 33 KB (33792 bytes)...
+FAILED: 33 KB -- no suitable contiguous block
+
+Trying 32 KB (32768 bytes)...
+FAILED: 32 KB -- no suitable contiguous block
+
+Trying 31 KB (31744 bytes)...
+FAILED: 31 KB -- no suitable contiguous block
+
+Trying 30 KB (30720 bytes)...
+FAILED: 30 KB -- no suitable contiguous block
+
+Trying 29 KB (29696 bytes)...
+FAILED: 29 KB -- no suitable contiguous block
+
+Trying 28 KB (28672 bytes)...
+FAILED: 28 KB -- no suitable contiguous block
+
+Trying 27 KB (27648 bytes)...
+FAILED: 27 KB -- no suitable contiguous block
+
+Trying 26 KB (26624 bytes)...
+FAILED: 26 KB -- no suitable contiguous block
+
+Trying 25 KB (25600 bytes)...
+FAILED: 25 KB -- no suitable contiguous block
+
+Trying 24 KB (24576 bytes)...
+FAILED: 24 KB -- no suitable contiguous block
+
+Trying 23 KB (23552 bytes)...
+FAILED: 23 KB -- no suitable contiguous block
+
+Trying 22 KB (22528 bytes)...
+FAILED: 22 KB -- no suitable contiguous block
+
+Trying 21 KB (21504 bytes)...
+FAILED: 21 KB -- no suitable contiguous block
+
+Trying 20 KB (20480 bytes)...
+FAILED: 20 KB -- no suitable contiguous block
+
+Trying 19 KB (19456 bytes)...
+FAILED: 19 KB -- no suitable contiguous block
+
+Trying 18 KB (18432 bytes)...
+FAILED: 18 KB -- no suitable contiguous block
+
+Trying 17 KB (17408 bytes)...
+FAILED: 17 KB -- no suitable contiguous block
+
+Trying 16 KB (16384 bytes)...
+FAILED: 16 KB -- no suitable contiguous block
+
+Trying 15 KB (15360 bytes)...
+-----------------------------------------------
+BLOCK 03
+Requested size : 15360 bytes (15.00 KB)
+START ADDRESS  : 0x3FFB2A50
+END ADDRESS    : 0x3FFB664F
+BLOCK SIZE     : 15360 bytes (15.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 36324 bytes (35.47 KB)
+Largest free block  : 14324 bytes (13.99 KB)
+
+Trying 14 KB (14336 bytes)...
+FAILED: 14 KB -- no suitable contiguous block
+
+Trying 13 KB (13312 bytes)...
+-----------------------------------------------
+BLOCK 04
+Requested size : 13312 bytes (13.00 KB)
+START ADDRESS  : 0x3FFE05EC
+END ADDRESS    : 0x3FFE39EB
+BLOCK SIZE     : 13312 bytes (13.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 21984 bytes (21.47 KB)
+Largest free block  : 5620 bytes (5.49 KB)
+
+Trying 12 KB (12288 bytes)...
+FAILED: 12 KB -- no suitable contiguous block
+
+Trying 11 KB (11264 bytes)...
+FAILED: 11 KB -- no suitable contiguous block
+
+Trying 10 KB (10240 bytes)...
+FAILED: 10 KB -- no suitable contiguous block
+
+Trying 9 KB (9216 bytes)...
+FAILED: 9 KB -- no suitable contiguous block
+
+Trying 8 KB (8192 bytes)...
+FAILED: 8 KB -- no suitable contiguous block
+
+Trying 7 KB (7168 bytes)...
+FAILED: 7 KB -- no suitable contiguous block
+
+Trying 6 KB (6144 bytes)...
+FAILED: 6 KB -- no suitable contiguous block
+
+Trying 5 KB (5120 bytes)...
+-----------------------------------------------
+BLOCK 05
+Requested size : 5120 bytes (5.00 KB)
+START ADDRESS  : 0x3FFAE89C
+END ADDRESS    : 0x3FFAFC9B
+BLOCK SIZE     : 5120 bytes (5.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 16348 bytes (15.96 KB)
+Largest free block  : 4852 bytes (4.74 KB)
+
+Trying 4 KB (4096 bytes)...
+-----------------------------------------------
+BLOCK 06
+Requested size : 4096 bytes (4.00 KB)
+START ADDRESS  : 0x3FFC413C
+END ADDRESS    : 0x3FFC513B
+BLOCK SIZE     : 4096 bytes (4.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 11992 bytes (11.71 KB)
+Largest free block  : 3700 bytes (3.61 KB)
+
+Trying 3 KB (3072 bytes)...
+-----------------------------------------------
+BLOCK 07
+Requested size : 3072 bytes (3.00 KB)
+START ADDRESS  : 0x3FFDF144
+END ADDRESS    : 0x3FFDFD43
+BLOCK SIZE     : 3072 bytes (3.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 8788 bytes (8.58 KB)
+Largest free block  : 3060 bytes (2.99 KB)
+
+Trying 2 KB (2048 bytes)...
+-----------------------------------------------
+BLOCK 08
+Requested size : 2048 bytes (2.00 KB)
+START ADDRESS  : 0x3FFB8D68
+END ADDRESS    : 0x3FFB9567
+BLOCK SIZE     : 2048 bytes (2.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 6480 bytes (6.33 KB)
+Largest free block  : 2292 bytes (2.24 KB)
+
+Trying 1 KB (1024 bytes)...
+-----------------------------------------------
+BLOCK 09
+Requested size : 1024 bytes (1.00 KB)
+START ADDRESS  : 0x3FFFF6C8
+END ADDRESS    : 0x3FFFFAC7
+BLOCK SIZE     : 1024 bytes (1.00 KB)
+STATUS         : ALLOCATED + KEPT
+Free heap remaining : 5388 bytes (5.26 KB)
+Largest free block  : 1204 bytes (1.18 KB)
+
+================================================
+             FINAL BLOCK MAP
+================================================
+BLOCK 01 | START: 0x3FFE46C4 | END: 0x3FFFF2C3 | SIZE: 109568 bytes (107.00 KB)
+BLOCK 02 | START: 0x3FFC7140 | END: 0x3FFDED3F | SIZE: 97280 bytes (95.00 KB)
+BLOCK 03 | START: 0x3FFB2A50 | END: 0x3FFB664F | SIZE: 15360 bytes (15.00 KB)
+BLOCK 04 | START: 0x3FFE05EC | END: 0x3FFE39EB | SIZE: 13312 bytes (13.00 KB)
+BLOCK 05 | START: 0x3FFAE89C | END: 0x3FFAFC9B | SIZE: 5120 bytes (5.00 KB)
+BLOCK 06 | START: 0x3FFC413C | END: 0x3FFC513B | SIZE: 4096 bytes (4.00 KB)
+BLOCK 07 | START: 0x3FFDF144 | END: 0x3FFDFD43 | SIZE: 3072 bytes (3.00 KB)
+BLOCK 08 | START: 0x3FFB8D68 | END: 0x3FFB9567 | SIZE: 2048 bytes (2.00 KB)
+BLOCK 09 | START: 0x3FFFF6C8 | END: 0x3FFFFAC7 | SIZE: 1024 bytes (1.00 KB)
+
+================================================
+                 SUMMARY
+================================================
+Successful blocks : 9
+Total allocated   : 250880 bytes (245.00 KB)
+Free heap left    : 5388 bytes (5.26 KB)
+Largest block left: 1204 bytes (1.18 KB)
+
+NOTE:
+All successful allocations remain allocated.
+They are intentionally NOT released.
+================================================
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:1
+load:0x3fff0030,len:4876
+ho 0 tail 12 room 4
+load:0x40078000,len:16532
+load:0x40080400,len:3500
+entry 0x400805b4
+
+
+================================================
+          ESP32 SRAM RECONNAISSANCE
+================================================
+
+Purpose:
+Discover usable internal SRAM before PUF extraction.
+No permanent memory reservation is performed.
+
+================================================
+              SYSTEM INFORMATION
+================================================
+Chip model           : ESP32
+Chip revision        : 101
+CPU cores            : 2
+CPU frequency        : 240 MHz
+Flash size           : 4194304 bytes (4.00 MB)
+SDK version          : v5.5.5
+Reset reason         : 1
+Internal RAM total   : 377756 bytes (368.90 KB)
+Internal RAM free    : 331236 bytes (323.47 KB)
+PSRAM total          : 0 bytes (0.00 KB)
+PSRAM free           : 0 bytes (0.00 KB)
+
+================================================
+                 GENERAL HEAP
+================================================
+Total heap           : 377756 bytes (368.90 KB)
+Free heap            : 331236 bytes (323.47 KB)
+Minimum free heap    : 299400 bytes (292.38 KB)
+Largest free block   : 110580 bytes (107.99 KB)
+Used heap            : 46520 bytes (45.43 KB)
+Free percentage      : 87.69 %
+
+================================================
+          MEMORY CAPABILITY INFORMATION
+================================================
+
+[8-BIT / BYTE ADDRESSABLE]
+Total                : 309776 bytes (302.52 KB)
+Free                 : 264176 bytes (257.98 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+[INTERNAL MEMORY]
+Total                : 377756 bytes (368.90 KB)
+Free                 : 331236 bytes (323.47 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+[DMA CAPABLE]
+Total                : 309776 bytes (302.52 KB)
+Free                 : 264176 bytes (257.98 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+[EXECUTABLE MEMORY]
+Total                : 196892 bytes (192.28 KB)
+Free                 : 194660 bytes (190.10 KB)
+Largest block        : 110580 bytes (107.99 KB)
+
+================================================
+              HEAP REGION INFORMATION
+================================================
+
+This section reports the current heap allocator state.
+It does NOT directly expose physical SRAM boundaries.
+
+Total free bytes     : 264176
+Total allocated      : 38556
+Largest free block   : 110580
+Minimum free bytes   : 232384
+Allocated blocks     : 96
+Free blocks          : 12
+
+NOTE:
+Allocator statistics describe managed heap memory.
+They do NOT by themselves prove PUF suitability.
+
+================================================
+             HEAP STABILITY OBSERVATION
+================================================
+
+Taking 10 observations...
+Sample 01 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 02 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 03 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 04 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 05 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 06 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 07 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 08 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 09 | Free:   264176 bytes | Largest:   110580 bytes
+Sample 10 | Free:   264176 bytes | Largest:   110580 bytes
+
+================================================
+          CONTIGUOUS BLOCK RECON
+================================================
+
+Capability: MALLOC_CAP_8BIT
+
+-----------------------------------------------
+REQUEST              : 4096 bytes (4.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFAE89C
+END ADDRESS          : 0x3FFAF89B
+BLOCK SIZE           : 4096 bytes (4.00 KB)
+Free after           : 259564 bytes (253.48 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 8192 bytes (8.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFB2A50
+END ADDRESS          : 0x3FFB4A4F
+BLOCK SIZE           : 8192 bytes (8.00 KB)
+Free after           : 255468 bytes (249.48 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 16384 bytes (16.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFCA53F
+BLOCK SIZE           : 16384 bytes (16.00 KB)
+Free after           : 246764 bytes (240.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 24576 bytes (24.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFCC53F
+BLOCK SIZE           : 24576 bytes (24.00 KB)
+Free after           : 238572 bytes (232.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 32768 bytes (32.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFCE53F
+BLOCK SIZE           : 32768 bytes (32.00 KB)
+Free after           : 229356 bytes (223.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 40960 bytes (40.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD053F
+BLOCK SIZE           : 40960 bytes (40.00 KB)
+Free after           : 221164 bytes (215.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 49152 bytes (48.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD253F
+BLOCK SIZE           : 49152 bytes (48.00 KB)
+Free after           : 212972 bytes (207.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 57344 bytes (56.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD453F
+BLOCK SIZE           : 57344 bytes (56.00 KB)
+Free after           : 204780 bytes (199.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 65536 bytes (64.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD653F
+BLOCK SIZE           : 65536 bytes (64.00 KB)
+Free after           : 194540 bytes (189.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 73728 bytes (72.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFD853F
+BLOCK SIZE           : 73728 bytes (72.00 KB)
+Free after           : 186348 bytes (181.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 81920 bytes (80.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFDA53F
+BLOCK SIZE           : 81920 bytes (80.00 KB)
+Free after           : 178156 bytes (173.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 90112 bytes (88.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFDC53F
+BLOCK SIZE           : 90112 bytes (88.00 KB)
+Free after           : 169964 bytes (165.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 98304 bytes (96.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFC6540
+END ADDRESS          : 0x3FFDE53F
+BLOCK SIZE           : 98304 bytes (96.00 KB)
+Free after           : 161772 bytes (157.98 KB)
+Largest after        : 110580 bytes (107.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 102400 bytes (100.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFE46C4
+END ADDRESS          : 0x3FFFD6C3
+BLOCK SIZE           : 102400 bytes (100.00 KB)
+Free after           : 157676 bytes (153.98 KB)
+Largest after        : 102388 bytes (99.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 106496 bytes (104.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : SUCCESS
+START ADDRESS        : 0x3FFE46C4
+END ADDRESS          : 0x3FFFE6C3
+BLOCK SIZE           : 106496 bytes (104.00 KB)
+Free after           : 153580 bytes (149.98 KB)
+Largest after        : 102388 bytes (99.99 KB)
+WRITE TEST           : PASS
+RELEASED             : YES
+
+-----------------------------------------------
+REQUEST              : 110592 bytes (108.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : FAILED
+Reason               : No suitable block
+
+-----------------------------------------------
+REQUEST              : 114688 bytes (112.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : FAILED
+Reason               : No suitable block
+
+-----------------------------------------------
+REQUEST              : 122880 bytes (120.00 KB)
+Free before          : 264176 bytes (257.98 KB)
+Largest before       : 110580 bytes (107.99 KB)
+RESULT               : FAILED
+Reason               : No suitable block
+
+================================================
+       MAXIMUM CONTIGUOUS BLOCK SEARCH
+================================================
+Allocator reports largest block: 110580 bytes
+Approximately: 107.99 KB
+
+-----------------------------------------------
+MAX SUCCESSFUL BLOCK : 109568 bytes
+MAX SUCCESSFUL BLOCK : 107.00 KB
+-----------------------------------------------
+
+================================================
+       CONSERVATIVE RESERVATION ANALYSIS
+================================================
+Maximum tested block : 109568 bytes (107.00 KB)
+
+Candidate reservation levels:
+50% reservation       : 54784 bytes (53.50 KB)
+60% reservation       : 65740 bytes (64.20 KB)
+70% reservation       : 76697 bytes (74.90 KB)
+75% reservation       : 82176 bytes (80.25 KB)
+
+IMPORTANT:
+These values are NOT yet safe PUF reservation sizes.
+They must be validated using repeated boot/reset tests.
+
+
+================================================
+           RECONNAISSANCE SUMMARY
+================================================
+8-bit free memory       : 264176 bytes (257.98 KB)
+Largest free block      : 110580 bytes (107.99 KB)
+Largest tested block    : 109568 bytes (107.00 KB)
+
+CURRENT CONCLUSION:
+At least 100 KB contiguous allocation is currently possible.
+
+NEXT RESEARCH STEP:
+1. Identify actual SRAM/heap region boundaries.
+2. Determine which region contains candidate blocks.
+3. Repeat after reset/power-cycle.
+4. Determine stable SRAM locations.
+5. Only then select the PUF reservation window.
+
+NO MEMORY HAS BEEN PERMANENTLY RESERVED.
+================================================

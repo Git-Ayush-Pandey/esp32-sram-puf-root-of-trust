@@ -1,0 +1,51 @@
+# Root .gitignore for ESP32 SRAM-PUF (Part 1: Extraction + Part 2: Authentication Software)
+
+# OS metadata
+.DS_Store
+._*
+.Spotlight-V100/
+.fseventsd/
+Thumbs.db
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Part 1: Firmware build artifacts (approved_v23 precompiled binaries are tracked)
+ESP32_PUF_Experiment_Software/firmware_reference/puf_acquisition_sketch/build/
+
+# Part 1: Huge regenerable intermediate results (>5 MB matrices & per-bit dumps)
+ESP32_PUF_Experiment_Software/results/**/*.npy
+ESP32_PUF_Experiment_Software/results/**/per_bit_metrics.csv
+ESP32_PUF_Experiment_Software/results/**/per_bit_selection_metrics.csv
+ESP32_PUF_Experiment_Software/results/**/*_cross_device_bit_bias.csv
+ESP32_PUF_Experiment_Software/results/**/population_bit_state.csv
+ESP32_PUF_Experiment_Software/results/**/cross_device_entropy.csv
+ESP32_PUF_Experiment_Software/results/**/*_per_bit_statistics.csv
+ESP32_PUF_Experiment_Software/results/**/per_bit_entropy.csv
+ESP32_PUF_Experiment_Software/results/**/*_per_bit_stability.csv
+ESP32_PUF_Experiment_Software/results/**/*_pairwise_hd.csv
+ESP32_PUF_Experiment_Software/results/**/impostor_comparisons.csv
+ESP32_PUF_Experiment_Software/results/**/authentication_thresholds.csv
+
+# Part 2: Authentication Software local runtime state, certs/keys, logs, and build outputs
+Authentication_Software/data/
+Authentication_Software/esp32-authenticator/.pio/
+Authentication_Software/esp32-authenticator/build/
+Authentication_Software/esp32-authenticator/tests/test_crypto_vectors
+Authentication_Software/esp32-authenticator/tests/test_protocol
+Authentication_Software/esp32-authenticator/tests/test_puf_reconstruction
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.pem
+*.crt
+*.key
+*.env
+
+# Raw binary hardware dataset (hosted outside Git / via GitHub Releases)
+data_v2/

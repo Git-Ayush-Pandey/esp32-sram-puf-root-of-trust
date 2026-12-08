@@ -1,0 +1,165 @@
+
+
+
+============================================================
+ESP32 SRAM / HEAP RECONNAISSANCE
+ESP32-D0WDQ6 / Arduino-ESP32 3.3.11
+
+============================================================
+
+============================================================
+CHIP INFORMATION
+
+============================================================
+Chip revision       : 101
+CPU cores           : 2
+Chip features       : 0x00000032
+ESP.getChipRevision : 101
+CPU frequency       : 240 MHz
+Flash size          : 4194304 bytes
+Free heap            : 331560 bytes
+Heap size            : 377816 bytes
+Min free heap        : 299460 bytes
+
+============================================================
+MEMORY CONSTANTS
+
+============================================================
+SOC_DRAM_LOW         : 0x3FFAE000
+SOC_DRAM_HIGH        : 0x40000000
+Candidate START      : 0x3FFAF000
+Candidate END        : 0x3FFAF800
+Candidate SIZE       : 2048 bytes
+
+============================================================
+CANDIDATE RANGE CHECK
+
+============================================================
+Valid range order    : YES
+Inside DRAM window   : YES
+
+The candidate lies inside the ESP32 DRAM address window.
+
+============================================================
+HEAP CAPABILITY INFORMATION
+
+============================================================
+MALLOC_CAP_INTERNAL free       : 331560 bytes
+MALLOC_CAP_INTERNAL largest    : 110580 bytes
+MALLOC_CAP_8BIT free           : 264440 bytes
+MALLOC_CAP_8BIT largest        : 110580 bytes
+MALLOC_CAP_32BIT free          : 331560 bytes
+MALLOC_CAP_32BIT largest       : 110580 bytes
+
+============================================================
+PER-REGION HEAP INFORMATION
+GROUND-TRUTH ESP-IDF HEAP REGISTRATION
+
+============================================================
+
+---- MALLOC_CAP_INTERNAL ----
+Heap summary for capabilities 0x00000800:
+  At 0x3ffb8000 len 6688 free 3412 allocated 2596 min_free 0
+    largest_free_block 3316 alloc_blocks 18 free_blocks 1 total_blocks 19
+  At 0x3ffb0000 len 10032 free 332 allocated 9240 min_free 0
+    largest_free_block 308 alloc_blocks 2 free_blocks 1 total_blocks 3
+  At 0x3ffae6e0 len 6192 free 5748 allocated 36 min_free 0
+    largest_free_block 5620 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffb2730 len 17608 free 16808 allocated 36 min_free 0
+    largest_free_block 16372 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffaff10 len 240 free 8 allocated 4 min_free 8
+    largest_free_block 0 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffb6bf8 len 5128 free 12 allocated 4036 min_free 12
+    largest_free_block 4 alloc_blocks 43 free_blocks 1 total_blocks 44
+  At 0x3ffe0440 len 15072 free 14644 allocated 0 min_free 14644
+    largest_free_block 14324 alloc_blocks 0 free_blocks 1 total_blocks 1
+  At 0x3ffb9a20 len 16648 free 392 allocated 15300 min_free 20
+    largest_free_block 356 alloc_blocks 13 free_blocks 2 total_blocks 15
+  At 0x4008f638 len 68040 free 67120 allocated 20 min_free 67076
+    largest_free_block 65524 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffe4350 len 113840 free 112956 allocated 0 min_free 112956
+    largest_free_block 110580 alloc_blocks 0 free_blocks 1 total_blocks 1
+  At 0x3ffc31c8 len 118328 free 110020 allocated 7200 min_free 104744
+    largest_free_block 102388 alloc_blocks 14 free_blocks 2 total_blocks 16
+  Totals:
+    free 331452 allocated 38468 min_free 299460 largest_free_block 110580
+
+---- MALLOC_CAP_8BIT ----
+Heap summary for capabilities 0x00000004:
+  At 0x3ffb8000 len 6688 free 3412 allocated 2596 min_free 0
+    largest_free_block 3316 alloc_blocks 18 free_blocks 1 total_blocks 19
+  At 0x3ffb0000 len 10032 free 332 allocated 9240 min_free 0
+    largest_free_block 308 alloc_blocks 2 free_blocks 1 total_blocks 3
+  At 0x3ffae6e0 len 6192 free 5748 allocated 36 min_free 0
+    largest_free_block 5620 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffb2730 len 17608 free 16808 allocated 36 min_free 0
+    largest_free_block 16372 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffaff10 len 240 free 8 allocated 4 min_free 8
+    largest_free_block 0 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffb6bf8 len 5128 free 12 allocated 4036 min_free 12
+    largest_free_block 4 alloc_blocks 43 free_blocks 1 total_blocks 44
+  At 0x3ffe0440 len 15072 free 14644 allocated 0 min_free 14644
+    largest_free_block 14324 alloc_blocks 0 free_blocks 1 total_blocks 1
+  At 0x3ffb9a20 len 16648 free 392 allocated 15300 min_free 20
+    largest_free_block 356 alloc_blocks 13 free_blocks 2 total_blocks 15
+  At 0x3ffe4350 len 113840 free 112956 allocated 0 min_free 112956
+    largest_free_block 110580 alloc_blocks 0 free_blocks 1 total_blocks 1
+  At 0x3ffc31c8 len 118328 free 110020 allocated 7200 min_free 104744
+    largest_free_block 102388 alloc_blocks 14 free_blocks 2 total_blocks 16
+  Totals:
+    free 264332 allocated 38448 min_free 232384 largest_free_block 110580
+
+---- MALLOC_CAP_32BIT ----
+Heap summary for capabilities 0x00000002:
+  At 0x3ffb8000 len 6688 free 3412 allocated 2596 min_free 0
+    largest_free_block 3316 alloc_blocks 18 free_blocks 1 total_blocks 19
+  At 0x3ffb0000 len 10032 free 332 allocated 9240 min_free 0
+    largest_free_block 308 alloc_blocks 2 free_blocks 1 total_blocks 3
+  At 0x3ffae6e0 len 6192 free 5748 allocated 36 min_free 0
+    largest_free_block 5620 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffb2730 len 17608 free 16808 allocated 36 min_free 0
+    largest_free_block 16372 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffaff10 len 240 free 8 allocated 4 min_free 8
+    largest_free_block 0 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffb6bf8 len 5128 free 12 allocated 4036 min_free 12
+    largest_free_block 4 alloc_blocks 43 free_blocks 1 total_blocks 44
+  At 0x3ffe0440 len 15072 free 14644 allocated 0 min_free 14644
+    largest_free_block 14324 alloc_blocks 0 free_blocks 1 total_blocks 1
+  At 0x3ffb9a20 len 16648 free 392 allocated 15300 min_free 20
+    largest_free_block 356 alloc_blocks 13 free_blocks 2 total_blocks 15
+  At 0x4008f638 len 68040 free 67120 allocated 20 min_free 67076
+    largest_free_block 65524 alloc_blocks 1 free_blocks 1 total_blocks 2
+  At 0x3ffe4350 len 113840 free 112956 allocated 0 min_free 112956
+    largest_free_block 110580 alloc_blocks 0 free_blocks 1 total_blocks 1
+  At 0x3ffc31c8 len 118328 free 110020 allocated 7200 min_free 104744
+    largest_free_block 102388 alloc_blocks 14 free_blocks 2 total_blocks 16
+  Totals:
+    free 331452 allocated 38468 min_free 299460 largest_free_block 110580
+
+============================================================
+CANDIDATE REGION RECONNAISSANCE
+
+============================================================
+START : 0x3FFAF000
+END   : 0x3FFAF800
+SIZE  : 2048 bytes
+
+WARNING:
+This test performs READS ONLY.
+No write operation will be performed.
+
+0x00 bytes : 8
+0xFF bytes : 12
+Other      : 2028
+
+First 64 bytes:
+
+0x3FFAF000 : DD 24 46 1D 10 B2 64 6C 0E C0 11 04 3A 4D 26 EC 
+0x3FFAF010 : 0A 6C 9A F4 EA 76 35 B0 E9 70 34 71 6C CD 23 99 
+0x3FFAF020 : C7 51 70 67 A7 78 E6 7A 25 4D FA 37 E4 29 DC EE 
+0x3FFAF030 : 41 7F E8 5F F5 F3 99 11 CC 39 46 9A AE CD C1 E1 
+
+============================================================
+RECONNAISSANCE COMPLETE
+
+============================================================

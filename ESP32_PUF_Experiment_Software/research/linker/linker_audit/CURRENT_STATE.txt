@@ -1,0 +1,144 @@
+============================================================
+CURRENT STATE
+ESP32 SRAM PUF Experiment
+============================================================
+
+------------------------------------------------------------
+CURRENT puf_sram.ld
+------------------------------------------------------------
+
+/*
+ * ESP32 SRAM PUF carve-out
+ *
+ * This file augments the Arduino/ESP-IDF default linker script.
+ * It does NOT replace the default linker script.
+ *
+ * The section is placed immediately after .dram0.bss.
+ * The runtime heap must subsequently be verified to ensure that
+ * this address range is not registered as allocatable heap.
+ */
+
+SECTIONS
+{
+    .puf_sram (NOLOAD) ALIGN(4) :
+    {
+        . = ALIGN(4);
+
+        _puf_sram_start = ABSOLUTE(.);
+
+        . += 16K;
+
+        _puf_sram_end = ABSOLUTE(.);
+
+        . = ALIGN(4);
+    } > dram0_0_seg
+
+    /*
+     * Keep the section from being garbage-collected.
+     */
+    PROVIDE(__puf_sram_size = _puf_sram_end - _puf_sram_start);
+}
+
+INSERT AFTER .dram0.bss;
+
+STATUS: Well-formed. Uses INSERT AFTER correctly, targets dram0_0_seg
+correctly. Not the source of the failure. NOT yet proven to reach the
+linker (see build_opt.h status below).
+
+------------------------------------------------------------
+CURRENT build_opt.h
+------------------------------------------------------------
+
+-Wl,-T,puf_sram.ld
+
+STATUS: Ineffective for its intended purpose. build_opt.h is only
+referenced in recipe.c.o.pattern / recipe.cpp.o.pattern / recipe.S.o.pattern
+(compile-only steps) in Arduino-ESP32 core 3.3.11's platform.txt. It has
+no path into recipe.c.combine.pattern (the link step). Confirmed against
+the live platform.txt for this exact core version and against the user's
+own captured build log, where the "Linking everything together..." line
+omits any reference to build_opt.h. This line should be removed; it is
+harmless but does nothing.
+
+------------------------------------------------------------
+CURRENT sram_probe.ino -- PUF symbol declarations
+------------------------------------------------------------
+
+extern uint8_t _puf_sram_start;
+extern uint8_t _puf_sram_end;
+
+static uint32_t pufStart() { return (uint32_t)&_puf_sram_start; }
+static uint32_t pufEnd()   { return (uint32_t)&_puf_sram_end; }
+
+STATUS: Correct. This is an improvement over the prior version, which
+tested a hardcoded magic address (0x3FFD0000) unrelated to the linker
+symbols. This version correctly derives the test range from the actual
+linker-produced symbols, so a PASS/FAIL from this sketch will be
+methodologically meaningful once linking succeeds.
+
+------------------------------------------------------------
+CURRENT ESP32 CORE VERSION
+------------------------------------------------------------
+
+esp32:esp32 3.3.11
+Path: C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.11
+Toolchain: xtensa-esp32-elf (esp-x32 2601)
+
+------------------------------------------------------------
+CURRENT FAILURE
+------------------------------------------------------------
+
+xtensa-esp-elf/bin/ld.exe: sram_probe.ino.cpp.o:(.literal._Z14printPufRegionv+0xc):
+  undefined reference to `_puf_sram_start'
+xtensa-esp-elf/bin/ld.exe: sram_probe.ino.cpp.o:(.literal._Z14printPufRegionv+0x14):
+  undefined reference to `_puf_sram_end'
+collect2.exe: error: ld returned 1 exit status
+Error during build: exit status 1
+
+Root cause: puf_sram.ld is never passed to the linker. The final link
+command (captured in carveout_v1_build_output.txt) contains no -T flag
+and no reference to puf_sram.ld anywhere. build_opt.h's "-Wl,-T,puf_sram.ld"
+line is structurally incapable of reaching the link step in this Arduino
+core version (see linker_injection_audit.txt for full evidence).
+
+------------------------------------------------------------
+NEXT INTENDED EXPERIMENT
+------------------------------------------------------------
+
+1. Remove the dead "-Wl,-T,puf_sram.ld" line from build_opt.h (optional
+   cleanup, not required for the fix).
+
+2. Compile using:
+
+   arduino-cli compile `
+     --fqbn esp32:esp32:esp32 `
+     --build-property "compiler.c.elf.extra_flags=-Wl,-T,{build.source.path}/puf_sram.ld" `
+     --verbose `
+     ".\firmware\sram_probe" `
+     2>&1 | Tee-Object -FilePath ".\logs\builds\puf_linker_injection_test_build.txt"
+
+3. Inspect the "Linking everything together..." line in the saved output
+   to confirm puf_sram.ld now appears in the actual link command (not
+   just in build_opt.h or on-disk).
+
+4. If link succeeds, extract from the .map file:
+   - presence of _puf_sram_start / _puf_sram_end
+   - presence of .puf_sram section
+   - section size == 0x4000 (16384 bytes)
+   - section's memory region (must resolve into dram0_0_seg / internal DRAM)
+   Save this extract to logs\analysis\linker_audit\puf_linker_symbols_test.txt
+
+5. Confirm the default ESP32 linker scripts were NOT replaced: the
+   "@...\flags\ld_scripts" reference must still be present and unchanged
+   in the link command, alongside the new -Wl,-T,puf_sram.ld addition --
+   not in place of it.
+
+6. DO NOT flash or run heap-exclusion / stress tests yet. This step
+   proves compile+link only. Heap exclusion (heap_caps_print_heap_info,
+   allocator stress test) is a separate, later experiment per the
+   project's existing three-way distinction between linker-unused,
+   heap-unused, and physically-untouched memory.
+
+============================================================
+END OF CURRENT STATE
+============================================================

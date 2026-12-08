@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% include "_head.html" %}
+  <title>Sign In with ESP32 — BTP3</title>
+</head>
+<body>
+  {% set active_page = "login" %}
+  {% include "_header.html" %}
+
+  <main class="app-main app-main--narrow">
+    {% if error %}
+      <section class="card">
+        <div id="login-error-banner" class="status-box status-err" role="alert">{{ error }}</div>
+        <div class="row">
+          <a class="btn" href="{{ demo_url }}">Return to Demo Sign-in Portal</a>
+          <a class="btn btn-secondary" href="/">Open Full Control Panel</a>
+        </div>
+      </section>
+    {% else %}
+      <section class="page-intro">
+        <div>
+          <h1>Hardware Sign-In Verification</h1>
+          <p class="page-subtitle">
+            Signing into <strong>{{ client.client_name if client else ds.client_id }}</strong> via your paired ESP32 PUF token.
+          </p>
+        </div>
+      </section>
+
+      <section class="card" id="login-card"
+               data-dsid="{{ ds.discovery_session_id }}"
+               data-client-id="{{ ds.client_id }}"
+               data-wss-url="{{ wss_url }}"
+               data-issuer="{{ issuer }}"
+               data-demo-discovery="{{ '1' if demo_discovery_enabled else '0' }}">
+
+        <div class="row" style="margin-block-end:0.9rem;">
+          <span class="badge badge-accent">Session <code>{{ ds.discovery_session_id[:14] }}…</code></span>
+          <span class="badge">PKCE S256 Verified</span>
+        </div>
+
+        <div class="row" style="margin-block-end:1rem;">
+          <input id="ext-id-input" type="text" placeholder="Chrome Extension ID (auto-saved)">
+          <button id="btn-discover" type="button">Scan Connected ESP32s</button>
+        </div>
+
+        <div id="status-banner" class="status-box status-warn" role="status" aria-live="polite">
+          Waiting for Local Authenticator &amp; connected ESP32 hardware…
+        </div>
+
+        <div id="choices-container" class="device-grid" hidden></div>
+      </section>
+    {% endif %}
+  </main>
+
+  <script src="/static/ui_core.js"></script>
+  <script src="/static/login.js"></script>
+</body>
+</html>

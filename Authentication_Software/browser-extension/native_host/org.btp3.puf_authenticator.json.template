@@ -1,0 +1,9 @@
+{
+  "name": "org.btp3.puf_authenticator",
+  "description": "BTP3 SRAM-PUF Local Authenticator Native Messaging Host",
+  "path": "__NATIVE_HOST_EXECUTABLE__",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://__EXTENSION_ID__/"
+  ]
+}

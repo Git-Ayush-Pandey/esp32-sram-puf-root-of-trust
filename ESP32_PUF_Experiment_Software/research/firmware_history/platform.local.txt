@@ -1,0 +1,3 @@
+# Force the supplementary linker script into the final Arduino link.
+# Absolute path avoids spaces in the Windows project path.
+compiler.c.elf.extra_flags=-Wl,-T,C:/puf_sram.ld

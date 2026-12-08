@@ -1,0 +1,35 @@
+{
+  "region": "A",
+  "threshold_percent": 99.0,
+  "selected_bits": 57658,
+  "genuine": {
+    "comparisons": 8991,
+    "mean_hd_bits": 66.22722722722723,
+    "mean_hd_percent": 0.11486216522811618,
+    "median_hd_bits": 66.0,
+    "median_hd_percent": 0.11446807034583231,
+    "std_hd_bits": 20.01905102760087
+  },
+  "impostor": {
+    "comparisons": 72000,
+    "mean_hd_bits": 28412.736666666668,
+    "mean_hd_percent": 49.27804756784257,
+    "median_hd_bits": 28328.0,
+    "median_hd_percent": 49.131083284193,
+    "std_hd_bits": 389.4632341298584
+  },
+  "EER": {
+    "eer": 0.0,
+    "eer_percent": 0.0,
+    "threshold_bits": 1700,
+    "threshold_percent": 2.948419993756287
+  },
+  "ROC_AUC": 1.0,
+  "minimum_total_error": {
+    "threshold_bits": 1700,
+    "threshold_percent": 2.948419993756287,
+    "far": 0.0,
+    "frr": 0.0,
+    "total_error": 0.0
+  }
+}

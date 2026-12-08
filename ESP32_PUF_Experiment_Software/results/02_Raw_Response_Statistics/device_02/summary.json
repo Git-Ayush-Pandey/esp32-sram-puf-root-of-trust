@@ -1,0 +1,52 @@
+{
+    "device": "device_02",
+    "number_of_readings": 1000,
+    "regions": {
+        "A": {
+            "number_of_readings": 1000,
+            "number_of_bits": 655360,
+            "total_bits_observed": 655360000,
+            "total_ones": 327589770,
+            "total_zeros": 327770230,
+            "overall_p_one": 0.49986231994628905,
+            "overall_p_zero": 0.500137680053711,
+            "always_zero_bits": 221300,
+            "always_one_bits": 221446,
+            "variable_bits": 212614,
+            "always_zero_percentage": 33.7677001953125,
+            "always_one_percentage": 33.78997802734375,
+            "variable_percentage": 32.44232177734375,
+            "p_one_mean": 0.499862319946289,
+            "p_one_median": 0.498,
+            "p_one_std": 0.47012684065690574,
+            "p_one_min": 0.0,
+            "p_one_max": 1.0,
+            "region": "A",
+            "size_bytes": 81920,
+            "size_bits": 655360
+        },
+        "C": {
+            "number_of_readings": 1000,
+            "number_of_bits": 131072,
+            "total_bits_observed": 131072000,
+            "total_ones": 65844174,
+            "total_zeros": 65227826,
+            "overall_p_one": 0.5023511810302734,
+            "overall_p_zero": 0.49764881896972657,
+            "always_zero_bits": 43786,
+            "always_one_bits": 44234,
+            "variable_bits": 43052,
+            "always_zero_percentage": 33.40606689453125,
+            "always_one_percentage": 33.74786376953125,
+            "variable_percentage": 32.8460693359375,
+            "p_one_mean": 0.5023511810302734,
+            "p_one_median": 0.518,
+            "p_one_std": 0.46987781041079146,
+            "p_one_min": 0.0,
+            "p_one_max": 1.0,
+            "region": "C",
+            "size_bytes": 16384,
+            "size_bits": 131072
+        }
+    }
+}

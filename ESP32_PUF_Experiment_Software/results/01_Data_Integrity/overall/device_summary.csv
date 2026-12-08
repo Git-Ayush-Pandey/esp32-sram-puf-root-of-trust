@@ -1,0 +1,10 @@
+device,status,expected_readings,found_readings,valid_readings,invalid_readings,count_correct,numbering_correct,all_A_sizes_correct,all_C_sizes_correct,all_metadata_valid
+device_01,PASS,1000,1000,1000,0,True,True,True,True,True
+device_02,PASS,1000,1000,1000,0,True,True,True,True,True
+device_03,PASS,1000,1000,1000,0,True,True,True,True,True
+device_04,PASS,1000,1000,1000,0,True,True,True,True,True
+device_05,PASS,1000,1000,1000,0,True,True,True,True,True
+device_06,PASS,1000,1000,1000,0,True,True,True,True,True
+device_07,PASS,1000,1000,1000,0,True,True,True,True,True
+device_08,PASS,1000,1000,1000,0,True,True,True,True,True
+device_09,PASS,1000,1000,1000,0,True,True,True,True,True

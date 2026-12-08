@@ -1,0 +1,26 @@
+{
+  "region": "A",
+  "threshold_pct": 99.0,
+  "total_bits": 655360,
+  "n_stable_bits": 464043,
+  "stable_pct": 70.807343,
+  "mean_stability": 0.9995003172427676,
+  "min_stability": 0.99,
+  "max_stability": 1.0,
+  "mean_p1_of_stable_bits": 0.5002286475298935,
+  "bits_always_1": 190503,
+  "bits_always_0": 190188,
+  "bits_majority_1": 232128,
+  "bits_majority_0": 231915,
+  "enough_for_4KB_key": true,
+  "enough_for_2KB_key": true,
+  "total_pooled_readings": 3500,
+  "reading_counts_per_folder": {
+    "deep_sleep": 1000,
+    "temperature_30C": 500,
+    "temperature_35C": 500,
+    "temperature_40C": 500,
+    "temperature_45C": 500,
+    "temperature_50C": 500
+  }
+}

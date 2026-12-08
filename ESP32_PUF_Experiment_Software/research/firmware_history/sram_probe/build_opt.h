@@ -1,0 +1,1 @@
+-Wl,-T,puf_sram.ld

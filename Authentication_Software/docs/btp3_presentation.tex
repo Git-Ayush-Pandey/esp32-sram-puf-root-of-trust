@@ -1,0 +1,1108 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+
+\usetheme{default}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+
+% ============================================================
+% COLORS
+% ============================================================
+
+\definecolor{Navy}{RGB}{22,48,88}
+\definecolor{Teal}{RGB}{0,160,145}
+\definecolor{DarkText}{RGB}{40,55,65}
+\definecolor{GrayText}{RGB}{95,108,120}
+\definecolor{LightBlue}{RGB}{240,244,249}
+\definecolor{LightTeal}{RGB}{238,248,246}
+
+% ============================================================
+% BASIC BEAMER SETTINGS
+% ============================================================
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamercolor{normal text}{
+    fg=DarkText,
+    bg=white
+}
+
+\setbeamercolor{frametitle}{
+    fg=white,
+    bg=Navy
+}
+
+\setbeamercolor{structure}{
+    fg=Navy
+}
+
+\setbeamercolor{block title}{
+    fg=Navy,
+    bg=LightTeal
+}
+
+\setbeamercolor{block body}{
+    fg=DarkText,
+    bg=LightTeal
+}
+
+\setbeamerfont{frametitle}{
+    size=\Large,
+    series=\bfseries
+}
+
+% ============================================================
+% FOOTER
+% Only slide number is shown
+% ============================================================
+
+\setbeamertemplate{footline}{
+    \leavevmode
+    \hbox{
+        \begin{beamercolorbox}[
+            wd=\paperwidth,
+            ht=0.32cm,
+            dp=0.12cm
+        ]{normal text}
+
+        \hfill
+        \scriptsize
+        \insertframenumber
+        \hspace{0.35cm}
+
+        \end{beamercolorbox}
+    }
+}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+
+\begin{document}
+
+
+% ============================================================
+% SLIDE 1
+% TITLE
+% ============================================================
+
+{
+\setbeamercolor{background canvas}{bg=Navy}
+
+\begin{frame}[plain]
+
+\vspace{1.3cm}
+
+\begin{center}
+
+{\color{white}
+\fontsize{26}{32}\selectfont
+\textbf{SRAM-PUF Centralized}
+}
+
+\vspace{0.12cm}
+
+{\color{white}
+\fontsize{26}{32}\selectfont
+\textbf{Hardware Authentication}
+}
+
+\vspace{0.55cm}
+
+{\color{Teal}
+\Large
+\textbf{BTP3 System Architecture \& Implementation}
+}
+
+\vfill
+
+{\color{white}
+\large
+Ashay Nayak
+\quad
+Ayush Pandey
+\quad
+Yashan Garg
+}
+
+\vspace{0.25cm}
+
+{\color{white}
+\normalsize
+2023UCS0085
+\quad
+2023UCS0086
+\quad
+2023UCS0120
+}
+
+\vspace{0.35cm}
+
+{\color{white}
+\normalsize
+Guide: Dr.\ Gaurav Varshney / Dr.\ Yamuna Prasad
+}
+
+\vspace{0.25cm}
+
+{\color{white}
+\normalsize
+Department of Computer Science and Engineering
+}
+
+{\color{white}
+\normalsize
+Indian Institute of Technology Jammu
+}
+
+\end{center}
+
+\end{frame}
+
+}
+
+
+% ============================================================
+% SLIDE 2
+% FROM BTP2 TO BTP3
+% ============================================================
+
+\begin{frame}{From SRAM-PUF Characterization to Web Authentication}
+
+\begin{center}
+{\large
+\textbf{
+Turning a noisy SRAM power-up fingerprint into practical,
+multi-site hardware authentication
+}
+}
+\end{center}
+
+\vspace{0.15cm}
+
+\begin{block}{Bridge Between BTP2 and BTP3}
+\small
+\textbf{BTP2} validated reliability, uniqueness, and stable-cell selection in
+ESP32 SRAM power-up states. \textbf{BTP3} turns that physical fingerprint into
+a full \textbf{OpenID Connect (OIDC + PKCE)} authentication system with
+transient on-chip key reconstruction.
+\end{block}
+
+\vspace{0.12cm}
+
+\begin{center}
+\small
+\begin{tabular}{ccccccc}
+\textbf{SRAM Power-Up}
+&
+{\color{Teal}\large $\rightarrow$}
+&
+\textbf{Fuzzy Extractor}
+&
+{\color{Teal}\large $\rightarrow$}
+&
+\textbf{Transient Key}
+&
+{\color{Teal}\large $\rightarrow$}
+&
+\textbf{OIDC Web Login}
+\end{tabular}
+\end{center}
+
+\vspace{0.15cm}
+
+\begin{columns}[T]
+
+\begin{column}{0.23\textwidth}
+\centering
+\textbf{Zero Stored Secret}
+\vspace{0.08cm}
+
+\footnotesize
+Device private key lives in RAM only.
+\end{column}
+
+\begin{column}{0.23\textwidth}
+\centering
+\textbf{Centralized SSO}
+\vspace{0.08cm}
+
+\footnotesize
+One hardware token authenticates across OIDC clients.
+\end{column}
+
+\begin{column}{0.23\textwidth}
+\centering
+\textbf{Host Binding}
+\vspace{0.08cm}
+
+\footnotesize
+Requires both the ESP32 and a paired workstation.
+\end{column}
+
+\begin{column}{0.23\textwidth}
+\centering
+\textbf{Replay Defense}
+\vspace{0.08cm}
+
+\footnotesize
+Single-use nonces, TX locks, and monotonic counters.
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 3
+% SYSTEM ARCHITECTURE (5 ENTITIES)
+% ============================================================
+
+\begin{frame}{System Architecture: Five Decoupled Components}
+
+\begin{center}
+{\large
+\textbf{
+Authentication is split across five trust-isolated components.
+}
+}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{columns}[T]
+
+\begin{column}{0.185\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{01}}}
+
+\vspace{0.08cm}
+\textbf{ESP32 Token}
+
+\vspace{0.08cm}
+\footnotesize
+Captures SRAM startup state, reconstructs key, and signs CBOR challenges.
+\end{column}
+
+\begin{column}{0.185\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{02}}}
+
+\vspace{0.08cm}
+\textbf{Local Agent}
+
+\vspace{0.08cm}
+\footnotesize
+Scans USB/PTY, decrypts HPKE envelopes, and co-signs host proofs.
+\end{column}
+
+\begin{column}{0.185\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{03}}}
+
+\vspace{0.08cm}
+\textbf{Browser Bridge}
+
+\vspace{0.08cm}
+\footnotesize
+Chrome MV3 extension + Native Messaging locked to IDP origin.
+\end{column}
+
+\begin{column}{0.185\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{04}}}
+
+\vspace{0.08cm}
+\textbf{PUF IDP Server}
+
+\vspace{0.08cm}
+\footnotesize
+Flask OIDC + PKCE server, TLS 1.3 WSS gateway, and SQLite registry.
+\end{column}
+
+\begin{column}{0.185\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{05}}}
+
+\vspace{0.08cm}
+\textbf{Relying Party}
+
+\vspace{0.08cm}
+\footnotesize
+Demo Sign-in Portal using OIDC Auth Code + PKCE S256 verification.
+\end{column}
+
+\end{columns}
+
+\vspace{0.25cm}
+
+\begin{block}{Zero Inbound Local Ports}
+\small
+The Local Authenticator initiates an outbound \textbf{TLS 1.3 WebSocket}
+(\texttt{wss://.../agent/v1}, 0-RTT disabled) to the IDP, eliminating local
+listening sockets exposed to untrusted browser tabs.
+\end{block}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 4
+% CRYPTOGRAPHIC KEY SEPARATION
+% ============================================================
+
+\begin{frame}{Cryptographic Key Separation Model}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\footnotesize
+\begin{tabular}{
+>{\bfseries\raggedright\arraybackslash}p{0.22\textwidth}
+>{\raggedright\arraybackslash}p{0.20\textwidth}
+>{\raggedright\arraybackslash}p{0.22\textwidth}
+>{\raggedright\arraybackslash}p{0.26\textwidth}
+}
+
+\toprule
+Key Identity & Algorithm & Storage & Purpose \\
+\midrule
+IDP Challenge Key & ECDSA P-256 & Server PEM + Pinned & Signs CBOR \texttt{AUTH\_CHALLENGE} \\
+IDP OIDC JWT Key & ES256 (JWK) & Server PEM + \texttt{/jwks.json} & Signs OIDC ID Tokens \\
+IDP TLS Key & X.509 / TLS 1.3 & Server Cert Store & Terminates HTTPS \& WSS \\
+LAE HPKE Key & X25519 (RFC 9180) & Keychain / Host File & Decrypts challenge packages \\
+Host Pairing Key & ECDSA P-256 & Per-device on Host & Proves paired workstation \\
+ESP32 PUF Key & P-256 (Transient) & RAM Only (Zeroized) & Signs hardware response \\
+\bottomrule
+
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+{\color{Teal}
+\normalsize
+\textbf{
+Strict key separation isolates transport security, host trust, challenge
+authenticity, and OIDC token issuance.
+}
+}
+\end{center}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 5
+% ON-CHIP PUF KEY RECONSTRUCTION
+% ============================================================
+
+\begin{frame}{On-Chip SRAM-PUF Key Reconstruction (C Firmware)}
+
+\begin{columns}[T]
+
+\begin{column}{0.45\textwidth}
+
+{\normalsize \textbf{Reconstruction Pipeline}}
+
+\vspace{0.18cm}
+
+\begin{center}
+\small
+\textbf{Boot DRAM Capture (\texttt{.noinit}, 2 KiB)}
+
+\vspace{0.04cm}
+{\color{Teal}\normalsize $\downarrow$}
+\vspace{0.04cm}
+
+\textbf{Offset Sampling (\texttt{280 B / 2240 bits})}
+
+\vspace{0.04cm}
+{\color{Teal}\normalsize $\downarrow$}
+\vspace{0.04cm}
+
+\textbf{Code-Offset Helper XOR (\texttt{NVS})}
+
+\vspace{0.04cm}
+{\color{Teal}\normalsize $\downarrow$}
+\vspace{0.04cm}
+
+\textbf{5$\times$ Majority Vote + Hamming(7,4)}
+
+\vspace{0.04cm}
+{\color{Teal}\normalsize $\downarrow$}
+\vspace{0.04cm}
+
+\textbf{HKDF-SHA256 $\rightarrow$ P-256 Key $\rightarrow$ Zeroize}
+
+\end{center}
+
+\end{column}
+
+\begin{column}{0.50\textwidth}
+
+{\normalsize \textbf{Firmware Guarantees}}
+
+\vspace{0.12cm}
+
+\footnotesize
+\begin{itemize}
+
+\item \textbf{Pre-CRT0 Capture:} Reads SRAM via strided offsets
+(\texttt{i * 7 mod 2048}) before \texttt{.bss}/\texttt{.data} initialization.
+
+\item \textbf{Error Tolerance:} 64 nibbles $\times$ 7 Hamming bits $\times$
+5 repetition copies tolerate $>20\%$ raw bit noise across power cycles.
+
+\item \textbf{Fail-Closed Guard:} Helper-data \texttt{CRC-32} mismatch or
+reconstructed public-key mismatch aborts signing immediately.
+
+\item \textbf{Volatile Lifetime:} SRAM sample and scalar \texttt{dev\_scalar}
+are wiped via \texttt{btp3\_secure\_zeroize} right after signing.
+
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 6
+% ENROLLMENT & IMMUTABLE IDENTITY
+% ============================================================
+
+\begin{frame}{Device Enrollment, Host Pairing \& Identity Lock}
+
+\begin{columns}[T]
+
+\begin{column}{0.47\textwidth}
+
+{\normalsize \textbf{Hardware PUF Enrollment}}
+
+\vspace{0.12cm}
+
+\small
+\begin{itemize}
+
+\item IDP issues a fresh cryptographic \texttt{enrollment\_nonce}.
+
+\item ESP32 generates helper data $H$, derives $PK_{dev}$ transiently, and signs
+\texttt{BTP3-ENROLL-DEVICE-V1}.
+
+\item Host generates pairing keypair $(SK_{host}, PK_{host})$ and commits
+$PK_{host}$ + pinned IDP key (\texttt{kid}) via \texttt{PAIR\_BEGIN} /
+\texttt{PAIR\_COMMIT}.
+
+\item IDP verifies both Proof-of-Possession signatures before activation.
+
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.47\textwidth}
+
+{\normalsize \textbf{Immutable Identity Lock}}
+
+\vspace{0.12cm}
+
+\small
+\begin{itemize}
+
+\item Once an ESP32 holds an active credential ID, its owner name and identity
+are \textbf{locked}.
+
+\item Re-enrollment or cache edits attempting to rename an active ESP32 are
+rejected with HTTP \textbf{409 (\texttt{registered\_device\_locked})}.
+
+\item Reassigning hardware requires explicit deletion or revocation from the
+\textbf{Registrations} portal first.
+
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.2cm}
+
+\begin{block}{Anti-Spoofing Benefit}
+\small
+Preventing silent in-place renames preserves audit accountability and protects
+paired hardware from accidental or unauthorized identity hijacking.
+\end{block}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 8
+% ENCRYPTED CHALLENGE & AUTHENTICATION FLOW
+% ============================================================
+
+\begin{frame}{End-to-End Hardware Authentication Flow}
+
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\textbf{1. RP Redirect}
+&
+{\color{Teal}\large $\rightarrow$}
+&
+\textbf{2. Opaque Discovery}
+&
+{\color{Teal}\large $\rightarrow$}
+&
+\textbf{3. HPKE Challenge}
+\end{tabular}
+\end{center}
+
+\vspace{0.12cm}
+
+\begin{columns}[T]
+
+\begin{column}{0.47\textwidth}
+\footnotesize
+\begin{enumerate}
+
+\item \textbf{OIDC + PKCE Start:} Relying Party redirects to
+\texttt{/authorize} with \texttt{S256} code challenge, \texttt{state}, and
+\texttt{nonce}.
+
+\item \textbf{Untrusted Discovery:} LA scans USB/PTY boards, returns host
+proof over WSS; browser sees only a random \texttt{choice\_id}.
+
+\item \textbf{CBOR + HPKE Package:} IDP packs 11-field Deterministic CBOR
+challenge, signs $S_{IDP}$, and seals to $PK_{LAE}$ via RFC 9180 HPKE Base
+mode (\texttt{X25519 + AES-128-GCM}).
+
+\end{enumerate}
+
+\end{column}
+
+\begin{column}{0.47\textwidth}
+\footnotesize
+\begin{enumerate}
+\setcounter{enumi}{3}
+
+\item \textbf{Host Co-Signing:} Local Agent unseals package, verifies
+$S_{IDP}$, appends $S_{HOST}$, and sends serial frame (\texttt{0x4254}, CBOR,
+\texttt{CRC-32}).
+
+\item \textbf{ESP32 Execution:} Firmware verifies $S_{IDP}$, $S_{HOST}$, field
+bindings, and nonce cache; reconstructs PUF key, signs $S_{DEV}$, increments
+counter, and zeroizes RAM.
+
+\item \textbf{Token Exchange:} IDP atomically verifies $S_{DEV}$ and counter,
+mints Auth Code, and issues an \texttt{ES256} ID Token.
+
+\end{enumerate}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 9
+% RFC 9180 HPKE ENVELOPE & BROWSER / NATIVE BRIDGE
+% ============================================================
+
+\begin{frame}{RFC 9180 HPKE Envelope \& Browser/Native Bridge}
+
+\begin{columns}[T]
+
+\begin{column}{0.48\textwidth}
+
+{\normalsize \textbf{HPKE Base Mode (\texttt{0x00})}}
+
+\vspace{0.06cm}
+
+\footnotesize
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \textbf{Cipher Suite:} \texttt{DHKEM(X25519)} (\texttt{0x0020}), \texttt{HKDF-SHA256} (\texttt{0x0001}), \texttt{AES-128-GCM} (\texttt{0x0001}).
+\item \textbf{Domain Info:} \texttt{"BTP3-LAE-HPKE-V1|" + lae\_key\_id}.
+\item \textbf{Context AAD:} \texttt{cred\_id + "|" + tx\_id} binds ciphertext to device and session.
+\item \textbf{Inner CBOR:} \texttt{\{1: challenge, 2: idp\_sig, 3: kid\}}.
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.48\textwidth}
+
+{\normalsize \textbf{Chrome MV3 \& Native Bridge}}
+
+\vspace{0.06cm}
+
+\footnotesize
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \textbf{Origin Lock:} \texttt{externally\_connectable} limits extension calls to IDP origins (\texttt{127.0.0.1:8443}, \texttt{localhost:8443}).
+\item \textbf{Native Messaging:} Browser spawns LA over \texttt{stdio}---zero inbound local HTTP/WS ports exposed.
+\item \textbf{Transport:} Outbound-only \texttt{wss://} over TLS 1.3 (0-RTT disabled) blocks transport replay.
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.1cm}
+
+\begin{block}{End-to-End Secrecy}
+\footnotesize
+Even if browser DOM scripts or local network observers inspect discovery traffic, neither the challenge nor the IDP signature is readable outside the target Local Authenticator enclave.
+\end{block}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 10
+% SECURITY BOUNDARIES & VERIFICATION GATES
+% ============================================================
+
+\begin{frame}{Verification Gates \& Defense-in-Depth Boundaries}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabular}{
+>{\bfseries\raggedright\arraybackslash}p{0.25\textwidth}
+>{\raggedright\arraybackslash}p{0.33\textwidth}
+>{\raggedright\arraybackslash}p{0.32\textwidth}
+}
+
+\toprule
+Threat Vector & Protection Mechanism & Enforcement Point \\
+\midrule
+Replay Attacks & Single-use TX claim + Nonce ring & SQLite \texttt{BEGIN IMMEDIATE} + RAM \\
+Cloned / Rolled Flash & Strict \texttt{counter > last\_counter} & Verification Service + NVS \\
+Rogue Workstation & Mandatory dual sigs ($S_{IDP}, S_{HOST}$) & Verified inside ESP32 \\
+Untrusted Discovery UI & Per-session opaque \texttt{choice\_id} & \texttt{sanitize\_choices()} \\
+PKCE Interception & Strict \texttt{redirect\_uri} \& \texttt{S256} & IDP OIDC Token Endpoint \\
+Compromised Host/Key & Instant credential/pairing revocation & Evicts live WSS bindings \\
+\bottomrule
+
+\end{tabular}
+\end{center}
+
+\vspace{0.18cm}
+
+\begin{block}{Atomic Transaction Semantics}
+\footnotesize
+Pending challenge records and authorization codes are claimed atomically so
+concurrent submissions cannot reuse a single challenge or code.
+\end{block}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 12
+% ROTATING IDP SIGNING KEYS & SYNC
+% ============================================================
+
+\begin{frame}{Rotating IDP Signing Key Vault \& Device Synchronization}
+
+\begin{columns}[T]
+
+\begin{column}{0.47\textwidth}
+
+{\normalsize \textbf{Dual Key Lifecycle Management}}
+
+\vspace{0.12cm}
+
+\footnotesize
+\begin{itemize}
+
+\item Independent rotation for \textbf{Challenge Signing}
+(\texttt{challenge\_sig}) and \textbf{OIDC ID Token} (\texttt{oidc\_jwt})
+keys.
+
+\item Rotated keys transition cleanly from \textbf{Active} $\rightarrow$
+\textbf{Overlap Grace} $\rightarrow$ \textbf{Revoked}, with status persisted in
+SQLite across restarts.
+
+\item Key Ring ledger exposes SHA-256 thumbprints and prevents revoking the
+currently active key.
+
+\end{itemize}
+
+\end{column}
+
+\begin{column}{0.47\textwidth}
+
+{\normalsize \textbf{Auto-Rotation \& Live ESP32 Push}}
+
+\vspace{0.12cm}
+
+\footnotesize
+\begin{itemize}
+
+\item Configurable background scheduler supports Manual or timed auto-rotation
+(\texttt{30s}, \texttt{2m}, \texttt{5m}) with live countdown.
+
+\item Rotating pushes \texttt{SYNC\_IDP\_KEY} over \texttt{wss://} to pin
+the new public key in the Local Agent and update paired ESP32 slots via
+\texttt{PAIR\_COMMIT}.
+
+\item Firmware registry retains up to 4 pinned IDP keys with oldest-slot
+eviction so uninterrupted rotation works across logins.
+
+\end{itemize}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.2cm}
+
+\begin{center}
+{\color{Teal}
+\normalsize
+\textbf{
+Continuous key rotation works end-to-end without invalidating active hardware
+devices.
+}
+}
+\end{center}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 10
+% HARDWARE + VIRTUAL C SIMULATOR LAB
+% ============================================================
+
+\begin{frame}{Physical Hardware \& Compiled C Virtual Simulator Lab}
+
+\begin{columns}[T]
+
+\begin{column}{0.47\textwidth}
+
+\begin{block}{Physical ESP32 Hardware (\texttt{esp32dev})}
+\footnotesize
+\begin{itemize}
+\item Verified on \textbf{ESP32-D0WDQ6} over USB-UART serial at \texttt{115200}
+baud.
+\item Automatic discovery filters system ports and diagnoses unresponsive
+serial interfaces (driver lock, un-flashed firmware).
+\item Helper data, pairings, pinned keys, and monotonic counter persist across
+power cycles in NVS.
+\end{itemize}
+\end{block}
+
+\end{column}
+
+\begin{column}{0.47\textwidth}
+
+\begin{block}{Host C Virtual Simulator (\texttt{esp32\_sim})}
+\footnotesize
+\begin{itemize}
+\item Built from the \textbf{exact same C protocol, crypto, pairing, and fuzzy
+extractor codebase} over a POSIX PTY.
+\item Injects configurable SRAM bit-flip noise masks to test ECC recovery
+under synthetic wear.
+\item Persistent \texttt{-{}-persist} store + batch spawning (1--10 units with
+custom Device IDs) runs alongside physical USB.
+\end{itemize}
+\end{block}
+
+\end{column}
+
+\end{columns}
+
+\vspace{0.2cm}
+
+\begin{center}
+{\color{Teal}
+\normalsize
+\textbf{
+Shared C firmware parity enables automated CI testing and interactive lab
+demos with zero protocol divergence.
+}
+}
+\end{center}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 11
+% ADMIN PORTAL, REGISTRATIONS & PERSISTENT CACHE
+% ============================================================
+
+\begin{frame}{Admin Manager, Registrations Portal \& Persistent Cache}
+
+\begin{columns}[T]
+
+\begin{column}{0.23\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{01}}}
+\vspace{0.08cm}
+
+\textbf{Full Control Panel}
+\vspace{0.1cm}
+
+\footnotesize
+Separate \textbf{Scan ESP32 Hardware} control, \textbf{Available Devices} pool,
+and Virtual Fleet builder.
+\end{column}
+
+\begin{column}{0.23\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{02}}}
+\vspace{0.08cm}
+
+\textbf{Registrations Portal}
+\vspace{0.1cm}
+
+\footnotesize
+Searchable directory at \texttt{/registrations} displaying locked identities,
+PUF fingerprints, and live presence.
+\end{column}
+
+\begin{column}{0.23\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{03}}}
+\vspace{0.08cm}
+
+\textbf{Signing Key Vault}
+\vspace{0.1cm}
+
+\footnotesize
+Interactive manual/auto rotation controls, key ring history, and ESP32 sync
+status.
+\end{column}
+
+\begin{column}{0.23\textwidth}
+\centering
+{\Large \textcolor{Navy}{\textbf{04}}}
+\vspace{0.08cm}
+
+\textbf{State Persistence}
+\vspace{0.1cm}
+
+\footnotesize
+SQLite \texttt{device\_cache} + \texttt{system\_state.json} survive
+\textbf{Exit Portal $\rightarrow$ Restart Portal} cycles.
+\end{column}
+
+\end{columns}
+
+\vspace{0.35cm}
+
+\begin{block}{Single-Command Lifecycle Management}
+\footnotesize
+Running \texttt{.venv/bin/python scripts/run\_demo.py} launches IDP, WSS
+gateway, Local Authenticator, USB/virtual fleet, and Demo Sign-in Portal, opens
+all portal windows together, and supports clean \textbf{Exit / Restart / Quit}.
+\end{block}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 12
+% VERIFICATION & CONCLUSION
+% ============================================================
+
+\begin{frame}{Verification Results \& Conclusion}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\begin{tabular}{
+>{\bfseries\raggedright\arraybackslash}p{0.32\textwidth}
+>{\raggedright\arraybackslash}p{0.44\textwidth}
+>{\bfseries\raggedright\arraybackslash}p{0.14\textwidth}
+}
+
+\toprule
+Verification Layer & Scope Covered & Result \\
+\midrule
+ESP32 C Unit Tests & CBOR schema, framing, crypto vectors, PUF ECC & 3 / 3 PASS \\
+IDP Server \& Security Tests & OIDC PKCE, replay, expiry, revocation, rotation & 3 / 3 OK \\
+LA \& End-to-End Suite & HPKE RFC 9180, multi-ESP32 SSO, locks, restarts & 21 / 21 OK \\
+Physical Hardware Check & ESP32-D0WDQ6 live USB discovery \& active registry & Verified \\
+\bottomrule
+
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{block}{Summary \& Future Scope}
+\footnotesize
+BTP3 demonstrates a complete hardware-anchored authentication stack combining
+non-volatile secret-free SRAM-PUF key reconstruction with modern OIDC + PKCE
+and HPKE web standards. Future extensions include \textbf{Secure Boot V2 / Flash
+Encryption} on v3.0+ ESP32 silicon and physical user-presence button gating.
+\end{block}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 14
+% ABBREVIATIONS & ACRONYMS
+% ============================================================
+
+\begin{frame}{Abbreviations \& Full Forms}
+
+\vspace{-0.18cm}
+\begin{columns}[T]
+
+\begin{column}{0.49\textwidth}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.04}
+\fontsize{5.9}{6.8}\selectfont
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{0.255\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\toprule
+Term & Full Form \\
+\midrule
+BTP2 / BTP3 & B.Tech Project 2 / B.Tech Project 3 \\
+PUF & Physically Unclonable Function \\
+SRAM / DRAM & Static / Dynamic Random-Access Memory \\
+RAM / KiB & Random-Access Memory / Kibibyte (1024\,B) \\
+Pre-CRT0 & Before C Runtime Startup (\texttt{crt0} Init) \\
+.bss / .data & Uninitialized / Initialized Static Data Segment \\
+NVS & Non-Volatile Storage (ESP32 Flash) \\
+ECC & Error-Correcting Code (Hamming(7,4)) \\
+ESP32 & Espressif 32-bit Chip (\texttt{ESP32-D0WDQ6}) \\
+USB & Universal Serial Bus \\
+UART & Universal Asynchronous Receiver-Transmitter \\
+POSIX & Portable Operating System Interface \\
+PTY / stdio & Pseudo-Terminal / Standard Input-Output \\
+IDP / RP & Identity Provider / Relying Party \\
+LA / LAE & Local Authenticator / Authenticator Enclave \\
+MV3 & Chrome Manifest Version 3 (Extension) \\
+DOM / UI & Document Object Model / User Interface \\
+SSO / CI & Single Sign-On / Continuous Integration \\
+TX / SIM & Authentication Transaction / Simulator \\
+SQL / SQLite & Structured Query Lang.\ / Embedded Database \\
+JSON & JavaScript Object Notation \\
+\bottomrule
+\end{tabular}
+\end{column}
+
+\begin{column}{0.49\textwidth}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.04}
+\fontsize{5.9}{6.8}\selectfont
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{0.255\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\toprule
+Term & Full Form \\
+\midrule
+OIDC & OpenID Connect (Authentication Layer) \\
+PKCE / S256 & Proof Key for Code Exchange / SHA-256 \\
+HTTP / HTTPS & Hypertext Transfer Protocol / Secure \\
+WS / WSS & WebSocket / WebSocket Secure (\texttt{wss://}) \\
+TLS / 0-RTT & Transport Layer Security / Zero Round-Trip \\
+X.509 / PEM & Public Key Certificate / Privacy-Enhanced Mail \\
+JWT & JSON Web Token (RFC 7519) \\
+JWK / JWKS & JSON Web Key / JSON Web Key Set \\
+CBOR & Concise Binary Object Representation \\
+HPKE & Hybrid Public Key Encryption (RFC 9180) \\
+DHKEM & Diffie-Hellman Key Encapsulation Mechanism \\
+HKDF & HMAC-based Key Derivation Function \\
+HMAC & Hash-Based Message Authentication Code \\
+SHA-256 & Secure Hash Algorithm (256-bit) \\
+AES-128-GCM & Advanced Encryption Std.\ (Galois/Counter) \\
+AAD & Additional Authenticated Data \\
+ECDSA / ES256 & Elliptic Curve Signature (P-256 / SHA-256) \\
+P-256 / X25519 & 256-bit Prime Curve / Curve25519 Exchange \\
+CRC-32 / XOR & 32-bit Cyclic Redundancy Check / Exclusive OR \\
+SK / PK / S & Secret Key / Public Key / Digital Signature \\
+kid / RFC & Key Identifier / Request for Comments \\
+\bottomrule
+\end{tabular}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+
+% ============================================================
+% SLIDE 15
+% THANK YOU
+% ============================================================
+
+{
+\setbeamercolor{background canvas}{bg=Navy}
+
+\begin{frame}[plain]
+
+\vspace{1.8cm}
+
+\begin{center}
+
+{\color{white}
+\fontsize{32}{38}\selectfont
+\textbf{Thank You!}
+}
+
+\vspace{0.45cm}
+
+{\color{Teal}
+\Large
+\textbf{Questions \& Discussion}
+}
+
+\vspace{0.9cm}
+
+{\color{white}
+\normalsize
+SRAM-PUF Centralized Hardware Authentication (BTP3)
+}
+
+\vfill
+
+{\color{white}
+\normalsize
+Ashay Nayak
+\quad
+Ayush Pandey
+\quad
+Yashan Garg
+}
+
+\vspace{0.2cm}
+
+{\color{white}
+\small
+Guide: Dr.\ Gaurav Varshney / Dr.\ Yamuna Prasad\\[0.12cm]
+Department of Computer Science and Engineering, IIT Jammu
+}
+
+\vspace{0.4cm}
+
+\end{center}
+
+\end{frame}
+
+}
+
+
+% ============================================================
+% END
+% ============================================================
+
+\end{document}

@@ -1,0 +1,19 @@
+{
+    "device": "device_03",
+    "status": "PASS",
+    "expected_readings": 1000,
+    "found_readings": 1000,
+    "valid_readings": 1000,
+    "invalid_readings": 0,
+    "count_correct": true,
+    "numbering_correct": true,
+    "missing_readings": [],
+    "unexpected_readings": [],
+    "duplicate_readings": [],
+    "all_A_sizes_correct": true,
+    "all_C_sizes_correct": true,
+    "all_metadata_valid": true,
+    "expected_A_size_bytes": 81920,
+    "expected_C_size_bytes": 16384,
+    "expected_total_size_bytes": 98304
+}

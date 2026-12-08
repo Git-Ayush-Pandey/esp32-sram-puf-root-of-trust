@@ -1,0 +1,196 @@
+﻿
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:1:/*
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:2: * 
+SPDX-FileCopyrightText: 2021 Espressif Systems (Shanghai) CO LTD
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:3: *
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:4: * 
+SPDX-License-Identifier: Apache-2.0
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:5: */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:6:/* 
+ESP32 Linker Script Memory Layout
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:7:
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:8:   This 
+file describes the memory layout (memory blocks) as virtual
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:9:   
+memory addresses.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:10:
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:11:   
+esp32.project.ld contains output sections to link compiler output
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:12:   
+into these memory blocks.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:13:
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:14:   ***
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:15:
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:16:   
+This linker script is passed through the C preprocessor to include
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:17:   
+configuration options.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:18:
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:19:   
+Please use preprocessor features sparingly! Restrict
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:20:   to 
+simple macros with numeric values, and/or #if/#endif blocks.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:36: * PMP 
+region granularity size
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:37: * 
+Software may determine the PMP granularity by writing zero to pmp0cfg, then writing all ones
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:38: * to 
+pmpaddr0, then reading back pmpaddr0. If G is the index of the least-significant bit set,
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:39: * the 
+PMP granularity is 2^G+2 bytes.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:40: */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:41:/* CPU 
+instruction prefetch padding size for memory protection scenario */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:42:/* 
+Memory alignment size for PMS */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:43:       
+ /**
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:44:       
+  * The ESP_BOOTLOADER_RESERVE_RTC size must have the same alignment of RTC_TIMER_RESERVE_RTC, else
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:45:       
+  * the segment will overflow at link time because not enough bytes are allocated for the RTC segment.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:46:       
+  */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:47:    /* 
+rtc timer data (s_rtc_timer_retain_mem, see esp_clk.c files). For rtc_timer_data_in_rtc_mem section. */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:48:/* If 
+BT is not built at all */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:49:MEMORY
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:50:{
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:51:  /* 
+All these values assume the flash cache is on, and have the blocks this uses subtracted from the length
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:52:  of 
+the various regions. The 'data access port' dram/drom regions map to the same iram/irom regions but
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:53:  are 
+connected to the data port of the CPU and eg allow bytewise access. */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:54:  /* 
+IRAM for PRO cpu. Not sure if happy with this, this is MMU area... */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:55:  
+iram0_0_seg (RX) : org = 0x40080000, len = 0x20000 + 0x0
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:56:  /* 
+Even though the segment name is iram, it is actually mapped to flash
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:57:  */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:58:  
+iram0_2_seg (RX) : org = 0x400D0020, len = 0x330000-0x20
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:59:  /*
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:60:    
+(0x20 offset above is a convenience for the app binary image generation.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:61:    
+Flash cache has 64KB pages. The .bin file which is flashed to the chip
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:62:    
+has a 0x18 byte file header, and each segment has a 0x08 byte segment
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:63:    
+header. Setting this offset makes it simple to meet the flash cache MMU's
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:64:    
+constraint that (paddr % 64KB == vaddr % 64KB).)
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:65:  */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:66:  /* 
+Shared data RAM, excluding memory reserved for ROM bss/data/stack.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:67:
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:68:     
+Enabling Bluetooth & Trace Memory features in menuconfig will decrease
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:69:     
+the amount of RAM available.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:70:
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:71:     
+Note: Length of this section *should* be 0x50000, and this extra DRAM is available
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:72:     
+in heap at runtime. However due to static ROM memory usage at this 176KB mark, the
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:73:     
+additional static memory temporarily cannot be used.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:74:  */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:75:  
+dram0_0_seg (RW) : org = 0x3FFB0000 + 0xdb5c,
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:76:       
+                              len = 0x2c200 - 0xdb5c
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:77:  /* 
+Flash mapped constant data */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:78:  
+drom0_0_seg (R) : org = 0x3F400020, len = 0x400000-0x20
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:79:  /* 
+(See iram0_2_seg for meaning of 0x20 offset in the above.) */
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:80:  /* 
+RTC fast memory (executable). Persists over deep sleep. */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:81:  
+rtc_iram_seg(RWX) : org = 0x400C0000, len = 0x2000 - (((0x10) + (8 - 1)) & ~(8 - 1))
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:82:  /* 
+RTC fast memory (same block as above, rtc_iram_seg), viewed from data bus */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:83:  
+rtc_data_seg(RW) : org = 0x3ff80000, len = 0x2000 - (((0x10) + (8 - 1)) & ~(8 - 1))
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:84:  /* 
+We reduced the size of rtc_iram_seg and rtc_data_seg by ESP_BOOTLOADER_RESERVE_RTC value.
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:85:     
+It reserves the amount of RTC fast memory that we use for this memory segment.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:86:     
+This segment is intended for keeping bootloader rtc data (s_bootloader_retain_mem, when a Kconfig 
+option is on).
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:87:     
+The aim of this is to keep data that will not be moved around and have a fixed address.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:88:     
+org = 0x3ff80000 + 0x2000 - ESP_BOOTLOADER_RESERVE_RTC == SOC_RTC_DRAM_HIGH - sizeof(rtc_retain_mem_t)
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:89:  */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:90:  
+rtc_fast_reserved_seg(RW) : org = 0x3ff80000 + 0x2000 - (((0x10) + (8 - 1)) & ~(8 - 1)), len = 
+(((0x10) + (8 - 1)) & ~(8 - 1))
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:91:  /* 
+RTC slow memory (data accessible). Persists over deep sleep.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:92:
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:93:     
+Start of RTC slow memory is reserved for ULP co-processor code + data, if enabled.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:94:  */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:95:  
+rtc_slow_seg(RW) : org = 0x50000000 + 512,
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:96:       
+                              len = 0x2000 - 512 - ((24))
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:97:  /* 
+We reduced the size of rtc_slow_seg by RESERVE_RTC_MEM value.
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:98:     
+It reserves the amount of RTC slow memory that we use for this memory segment.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:99:     
+This segment is intended for keeping rtc timer data (s_rtc_timer_retain_mem, see esp_clk.c files).
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:100:     
+The aim of this is to keep data that will not be moved around and have a fixed address.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:101:     
+org = 0x50000000 + 0x2000 - RESERVE_RTC_MEM
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:102:  */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:103:  
+rtc_slow_reserved_seg(RW) : org = 0x50000000 + 0x2000 - ((24)), len = ((24))
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:104:  /* 
+external memory */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:105:  
+extern_ram_seg(RW) : org = 0x3F800000,
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:106:      
+                               len = 0x400000
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:107:}
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:108:_heap_
+start = _heap_low_start;
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:109:_sram1
+_iram_start = 0x400A0000;
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:110:_sram1
+_iram_len = ( _iram_end > _sram1_iram_start) ? (_iram_end - _sram1_iram_start) : 0;
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:111:_heap_
+end = ALIGN(0x40000000 - _sram1_iram_len - 3, 4);
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:112:/* 
+The lines below define location alias for .rtc.data section based on Kconfig option.
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:113:   
+When the option is not defined then use slow memory segment
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:114:   
+else the data will be placed in fast memory segment */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:115:REGION
+_ALIAS("rtc_data_location", rtc_slow_seg );
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:116:  
+REGION_ALIAS("default_code_seg", iram0_2_seg);
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:117:  
+REGION_ALIAS("default_rodata_seg", drom0_0_seg);
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:118:/**
+> C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:119: *  
+If rodata default segment is placed in `drom0_0_seg`, then flash's first rodata section must
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:120: *  
+also be first in the segment.
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:121: */
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:122:  
+ASSERT(_rodata_start == ORIGIN(default_rodata_seg),
+  C:\Users\ayush\AppData\Local\Arduino15\packages\esp32\tools\esp32-libs\3.3.11\ld\memory.ld:123:      
+   ".flash.appdesc section must be placed at the beginning of the rodata segment.")
+
+

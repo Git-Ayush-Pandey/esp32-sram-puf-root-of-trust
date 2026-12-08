@@ -1,0 +1,122 @@
+{
+    "analysis": "08_Population_Bit_State",
+    "elapsed_seconds": 52.81796479225159,
+    "regions": {
+        "A": {
+            "region": "A",
+            "devices": [
+                "device_01",
+                "device_02",
+                "device_03",
+                "device_04",
+                "device_05",
+                "device_06",
+                "device_07",
+                "device_08",
+                "device_09"
+            ],
+            "num_devices": 9,
+            "readings_per_device": 1000,
+            "total_bits": 655360,
+            "total_observations": 9000,
+            "exact_100_percent_common_same_value": 114,
+            "exact_100_percent_stable_in_all_devices": 18639,
+            "threshold_counts_across_all_devices": {
+                "99.00": 57658,
+                "99.50": 44006,
+                "99.90": 26573,
+                "99.99": 18639
+            },
+            "population_categories_99": {
+                "all_9_stable_and_same_value": 342,
+                "all_9_stable_with_both_values_present": 634721,
+                "at_least_8_stable": 219231,
+                "at_least_7_stable": 418342
+            },
+            "population_categories_by_threshold": {
+                "99.00": {
+                    "all_9_stable_and_same_value": 342,
+                    "all_9_stable_with_both_values_present": 634721,
+                    "at_least_8_stable": 219231,
+                    "at_least_7_stable": 418342
+                },
+                "99.50": {
+                    "all_9_stable_and_same_value": 259,
+                    "all_9_stable_with_both_values_present": 631281,
+                    "at_least_8_stable": 182802,
+                    "at_least_7_stable": 376377
+                },
+                "99.90": {
+                    "all_9_stable_and_same_value": 159,
+                    "all_9_stable_with_both_values_present": 623810,
+                    "at_least_8_stable": 129758,
+                    "at_least_7_stable": 304363
+                },
+                "99.99": {
+                    "all_9_stable_and_same_value": 114,
+                    "all_9_stable_with_both_values_present": 617613,
+                    "at_least_8_stable": 100013,
+                    "at_least_7_stable": 257457
+                }
+            }
+        },
+        "C": {
+            "region": "C",
+            "devices": [
+                "device_01",
+                "device_02",
+                "device_03",
+                "device_04",
+                "device_05",
+                "device_06",
+                "device_07",
+                "device_08",
+                "device_09"
+            ],
+            "num_devices": 9,
+            "readings_per_device": 1000,
+            "total_bits": 131072,
+            "total_observations": 9000,
+            "exact_100_percent_common_same_value": 19,
+            "exact_100_percent_stable_in_all_devices": 3728,
+            "threshold_counts_across_all_devices": {
+                "99.00": 11652,
+                "99.50": 8904,
+                "99.90": 5373,
+                "99.99": 3728
+            },
+            "population_categories_99": {
+                "all_9_stable_and_same_value": 80,
+                "all_9_stable_with_both_values_present": 126997,
+                "at_least_8_stable": 43772,
+                "at_least_7_stable": 83676
+            },
+            "population_categories_by_threshold": {
+                "99.00": {
+                    "all_9_stable_and_same_value": 80,
+                    "all_9_stable_with_both_values_present": 126997,
+                    "at_least_8_stable": 43772,
+                    "at_least_7_stable": 83676
+                },
+                "99.50": {
+                    "all_9_stable_and_same_value": 64,
+                    "all_9_stable_with_both_values_present": 126376,
+                    "at_least_8_stable": 36542,
+                    "at_least_7_stable": 75261
+                },
+                "99.90": {
+                    "all_9_stable_and_same_value": 38,
+                    "all_9_stable_with_both_values_present": 124946,
+                    "at_least_8_stable": 25893,
+                    "at_least_7_stable": 60853
+                },
+                "99.99": {
+                    "all_9_stable_and_same_value": 19,
+                    "all_9_stable_with_both_values_present": 123758,
+                    "at_least_8_stable": 20153,
+                    "at_least_7_stable": 51763
+                }
+            }
+        }
+    }
+}

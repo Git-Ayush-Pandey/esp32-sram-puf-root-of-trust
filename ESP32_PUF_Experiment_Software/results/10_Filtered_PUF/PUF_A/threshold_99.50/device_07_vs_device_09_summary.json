@@ -1,0 +1,13 @@
+{
+  "comparisons": 1000000,
+  "mean_hd_bits": 21614.381776,
+  "median_hd_bits": 21614.0,
+  "std_hd_bits": 4.306285532314829,
+  "min_hd_bits": 21591,
+  "max_hd_bits": 21634,
+  "mean_hd_percent": 49.11689718674726,
+  "median_hd_percent": 49.116029632322864,
+  "std_hd_percent": 0.00978567816278423,
+  "device_1": "device_07",
+  "device_2": "device_09"
+}

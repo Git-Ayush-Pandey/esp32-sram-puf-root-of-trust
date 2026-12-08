@@ -1,0 +1,11 @@
+{
+  "comparisons": 4495500,
+  "mean_hd_bits": 18.376620843065286,
+  "median_hd_bits": 18.0,
+  "std_hd_bits": 16.297584915567416,
+  "min_hd_bits": 1,
+  "max_hd_bits": 1087,
+  "mean_hd_percent": 0.041759352913387456,
+  "median_hd_percent": 0.040903513157296734,
+  "std_hd_percent": 0.037034915501448475
+}

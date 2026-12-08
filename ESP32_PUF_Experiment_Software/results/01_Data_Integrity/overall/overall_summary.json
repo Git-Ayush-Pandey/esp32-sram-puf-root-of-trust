@@ -1,0 +1,27 @@
+{
+    "analysis": "01_Data_Integrity",
+    "status": "PASS",
+    "timestamp": "2026-09-12T11:50:59.793859",
+    "expected_devices": 9,
+    "devices": [
+        "device_01",
+        "device_02",
+        "device_03",
+        "device_04",
+        "device_05",
+        "device_06",
+        "device_07",
+        "device_08",
+        "device_09"
+    ],
+    "expected_readings_per_device": 1000,
+    "total_expected_readings": 9000,
+    "total_found_readings": 9000,
+    "total_valid_readings": 9000,
+    "total_invalid_readings": 0,
+    "passed_devices": 9,
+    "failed_devices": 0,
+    "expected_A_size_bytes": 81920,
+    "expected_C_size_bytes": 16384,
+    "expected_total_size_bytes": 98304
+}

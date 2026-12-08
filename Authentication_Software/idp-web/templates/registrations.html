@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% include "_head.html" %}
+  <title>Registrations — BTP3</title>
+</head>
+<body>
+  {% set active_page = "registrations" %}
+  {% include "_header.html" %}
+
+  <main class="app-main" id="registrations-root" data-issuer="{{ issuer }}">
+    <section class="page-intro">
+      <div>
+        <h1>Registered ESP32 Directory</h1>
+        <p class="page-subtitle">All pre-existing and newly enrolled ESP32 identities, PUF fingerprints, and host pairings.</p>
+      </div>
+      <div class="row">
+        <button id="btn-reg-scan" class="btn btn-secondary" type="button">Scan Hardware Presence</button>
+        <a class="btn" href="/register">+ Register New ESP32</a>
+      </div>
+    </section>
+
+    <div class="status-box status-warn" role="note">
+      Identity Lock Active: Registered ESP32 names cannot be renamed or overwritten. To reassign an ESP32 to a different owner, delete its existing registration first.
+    </div>
+
+    <section class="kpi-grid" aria-label="Registration summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Registrations</span>
+        <span class="kpi-value tabular" id="reg-kpi-total">—</span>
+        <span class="kpi-foot">Persisted across restarts</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Active &amp; Locked</span>
+        <span class="kpi-value tabular" id="reg-kpi-active">—</span>
+        <span class="kpi-foot">Identity protected</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Online Right Now</span>
+        <span class="kpi-value tabular" id="reg-kpi-online">—</span>
+        <span class="kpi-foot" id="reg-kpi-online-foot">Click Scan Hardware Presence to refresh</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Revoked / Suspended</span>
+        <span class="kpi-value tabular" id="reg-kpi-revoked">—</span>
+        <span class="kpi-foot">Archived credentials</span>
+      </div>
+    </section>
+
+    <article class="card">
+      <div class="card-header">
+        <div class="chip-group" role="group" aria-label="Filter registrations">
+          <button type="button" class="chip-btn" data-reg-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip-btn" data-reg-filter="active" aria-pressed="false">Active Only</button>
+          <button type="button" class="chip-btn" data-reg-filter="revoked" aria-pressed="false">Revoked / Suspended</button>
+          <button type="button" class="chip-btn" data-reg-filter="usb" aria-pressed="false">Physical USB</button>
+          <button type="button" class="chip-btn" data-reg-filter="virtual" aria-pressed="false">Virtual SIM</button>
+        </div>
+        <div class="row">
+          <input id="reg-search" type="search" placeholder="Search owner, device label, ID, PUF, port…" aria-label="Search registrations">
+          <button id="btn-reg-refresh" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div id="reg-status" class="status-box status-ok" role="status" aria-live="polite" hidden></div>
+
+      <div tabindex="0" role="region" aria-label="Registered ESP32 table" class="table-wrapper table-wrapper--stack">
+        <table>
+          <thead>
+            <tr>
+              <th>Owner (Locked)</th>
+              <th>Device Label &amp; ID</th>
+              <th>PUF Fingerprint</th>
+              <th>Transport &amp; Port</th>
+              <th>Counter / Pairings</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reg-table-body"></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <script src="/static/ui_core.js"></script>
+  <script src="/static/registrations.js"></script>
+</body>
+</html>

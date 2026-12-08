@@ -1,0 +1,12 @@
+analysis_directory,exists
+01_Data_Integrity,True
+02_Raw_Response_Statistics,True
+03_Intra_Device_Hamming_Distance,True
+04_Inter_Device_Hamming_Distance,True
+05_Bit_Stability,True
+06_Bit_Bias,True
+07_Entropy,True
+08_Population_Bit_State,True
+09_Stable_Bit_Selection,True
+10_Filtered_PUF,True
+11_Authentication,True

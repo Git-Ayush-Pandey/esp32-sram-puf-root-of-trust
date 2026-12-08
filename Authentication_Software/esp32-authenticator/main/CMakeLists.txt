@@ -1,0 +1,27 @@
+idf_component_register(
+    SRCS
+        "app_main.c"
+        "auth_state_machine.c"
+        "../puf/puf_capture.c"
+        "../puf/selected_region.c"
+        "../puf/helper_data.c"
+        "../puf/key_reconstruction.c"
+        "../crypto/p256_portable.c"
+        "../crypto/idp_signature_verify.c"
+        "../crypto/host_signature_verify.c"
+        "../crypto/device_sign.c"
+        "../crypto/secure_zeroize.c"
+        "../protocol/serial_frame.c"
+        "../protocol/cbor_min.c"
+        "../protocol/message_schema.c"
+        "../protocol/command_parser.c"
+        "../pairing/pairing_state.c"
+        "../pairing/host_key_registry.c"
+    INCLUDE_DIRS
+        "."
+        "../puf"
+        "../crypto"
+        "../protocol"
+        "../pairing"
+    REQUIRES driver nvs_flash
+)
